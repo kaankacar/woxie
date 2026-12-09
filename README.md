@@ -229,3 +229,7 @@ The owner sits behind one interface (`OwnerSigner` in `packages/core/src/owner.t
 - An app rule lets the agent call every function of that contract. The wallet refuses to install a contract that looks like a token.
 - Hosted Channels has a fee budget per key. On testnet the backend falls back to Friendbot-funded accounts; on mainnet the deployer account is the backup fee payer (it does not pay for wallet creation).
 - The skill.md fetcher blocks private hosts by name. It does not defend against DNS rebinding.
+
+## License
+
+MIT. Use it however you like. See `LICENSE`.
