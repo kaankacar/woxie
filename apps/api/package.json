@@ -1,0 +1,32 @@
+{
+  "name": "@agent-wallet/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/app.ts",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env --env-file-if-exists=../../.env.local src/dev.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@agent-wallet/core": "workspace:*",
+    "@neondatabase/serverless": "1.2.1",
+    "@openzeppelin/relayer-plugin-channels": "0.21.1",
+    "@stellar/stellar-sdk": "17.4.0",
+    "@vercel/queue": "0.11.1",
+    "@vercel/schedules": "0.0.3",
+    "hono": "^4.13.23",
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@types/node": "^26.6.11",
+    "@types/web-push": "3.6.4",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

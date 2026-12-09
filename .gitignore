@@ -1,0 +1,16 @@
+node_modules
+dist
+target
+.env
+.env.*
+.vercel
+.tools
+*.log
+.DS_Store
+test-results
+.data
+api/index.mjs
+.env*
+api/tractor.mjs
+api/alerts.mjs
+!.env.example

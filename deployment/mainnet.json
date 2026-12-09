@@ -1,0 +1,17 @@
+{
+  "network": "mainnet",
+  "deployedAt": "2026-12-02T12:00:00.000Z",
+  "deployer": null,
+  "accountWasmHash": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+  "recipientPolicy": null,
+  "tipJar": null,
+  "otherTipJar": null,
+  "account": "stock",
+  "apps": {
+    "kale-farm": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+    "kale-tractor": "CBGSBKYMYO6OMGHQXXNOBRGVUDFUDVC2XLC3SXON5R2SNXILR7XCKKY3"
+  },
+  "stakePolicy": "CCARRDBCLLTF552VR2IYZMAVPH5TS3CB2SWFZUAKFNHWJPLP3ZZGNZJR",
+  "pqVerifier": "CBCMYLTWM3T7VUJ6EGMMR5R7R6EN7JYBO26QHBIBFRBVOQVMGJPFEQKQ",
+  "pqVerifierWasmHash": "9073959edcf080ef5d65c5335d0d9be3b2602732af2a19858142f5837a727088"
+}

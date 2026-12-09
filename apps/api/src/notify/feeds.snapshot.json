@@ -1,0 +1,683 @@
+{
+  "createdAt": "2026-12-08T22:35:57.142Z",
+  "reflector": [
+    {
+      "id": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+      "name": "Reflector CEX & DEX",
+      "quote": "USD",
+      "assets": [
+        {
+          "type": "Other",
+          "code": "BTC"
+        },
+        {
+          "type": "Other",
+          "code": "ETH"
+        },
+        {
+          "type": "Other",
+          "code": "USDT"
+        },
+        {
+          "type": "Other",
+          "code": "XRP"
+        },
+        {
+          "type": "Other",
+          "code": "SOL"
+        },
+        {
+          "type": "Other",
+          "code": "USDC"
+        },
+        {
+          "type": "Other",
+          "code": "ADA"
+        },
+        {
+          "type": "Other",
+          "code": "AVAX"
+        },
+        {
+          "type": "Other",
+          "code": "DOT"
+        },
+        {
+          "type": "Other",
+          "code": "MATIC"
+        },
+        {
+          "type": "Other",
+          "code": "LINK"
+        },
+        {
+          "type": "Other",
+          "code": "DAI"
+        },
+        {
+          "type": "Other",
+          "code": "ATOM"
+        },
+        {
+          "type": "Other",
+          "code": "XLM"
+        },
+        {
+          "type": "Other",
+          "code": "UNI"
+        },
+        {
+          "type": "Other",
+          "code": "EURC"
+        }
+      ]
+    },
+    {
+      "id": "CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC",
+      "name": "Reflector fiat",
+      "quote": "USD",
+      "assets": [
+        {
+          "type": "Other",
+          "code": "EUR"
+        },
+        {
+          "type": "Other",
+          "code": "GBP"
+        },
+        {
+          "type": "Other",
+          "code": "CAD"
+        },
+        {
+          "type": "Other",
+          "code": "BRL"
+        },
+        {
+          "type": "Other",
+          "code": "JPY"
+        },
+        {
+          "type": "Other",
+          "code": "CNY"
+        },
+        {
+          "type": "Other",
+          "code": "MXN"
+        },
+        {
+          "type": "Other",
+          "code": "KRW"
+        },
+        {
+          "type": "Other",
+          "code": "TRY"
+        },
+        {
+          "type": "Other",
+          "code": "ARS"
+        },
+        {
+          "type": "Other",
+          "code": "PEN"
+        },
+        {
+          "type": "Other",
+          "code": "VES"
+        },
+        {
+          "type": "Other",
+          "code": "CLP"
+        },
+        {
+          "type": "Other",
+          "code": "CRC"
+        },
+        {
+          "type": "Other",
+          "code": "CDF"
+        },
+        {
+          "type": "Other",
+          "code": "COP"
+        },
+        {
+          "type": "Other",
+          "code": "HKD"
+        },
+        {
+          "type": "Other",
+          "code": "INR"
+        },
+        {
+          "type": "Other",
+          "code": "NGN"
+        },
+        {
+          "type": "Other",
+          "code": "PHP"
+        },
+        {
+          "type": "Other",
+          "code": "RUB"
+        },
+        {
+          "type": "Other",
+          "code": "ZAR"
+        },
+        {
+          "type": "Other",
+          "code": "XAU"
+        },
+        {
+          "type": "Other",
+          "code": "KES"
+        }
+      ]
+    },
+    {
+      "id": "CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
+      "name": "Reflector Stellar DEX",
+      "quote": "USDC",
+      "assets": [
+        {
+          "type": "Stellar",
+          "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM",
+          "symbol": "BTCLN"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "symbol": "AQUA"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4",
+          "symbol": "yUSDC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDDQRIGZRK6Z6ILV4P276HL7D3P63GFW6HBA4N4YXDMFHZ2M4VZGVYRW",
+          "symbol": "FIDR"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4",
+          "symbol": "SSLX"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2",
+          "symbol": "ARST"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU",
+          "symbol": "EURC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "symbol": "XLM"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7",
+          "symbol": "XRP"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "symbol": "EURC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA",
+          "symbol": "XRF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+          "symbol": "USDGLO"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "symbol": "CETES"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "symbol": "USTRY"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+          "symbol": "KALE"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+          "symbol": "TESOURO"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDVIS7WXSDUOTKAH3HEA7EAJGEZNJ5QJYDZ7KM7KN6CPVCJX2TLJJXSK",
+          "symbol": "SBC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAYRSHFUI5O3DCM7D5Q5X4Z6ERTST46JPUGI5DLMZ5YYFPL3PJSZHN77",
+          "symbol": "UAH"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CA67EQNWGPGXHVT6E4HQ65WEV54KFDB6HJDHVCJM33VKZ7XKR5MN3KPJ",
+          "symbol": "GYEN"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDANHN6OUDZNFWDCEU6ZWCIC4DPHVFXP3QPARHALFOF26HLC45JWRTWP",
+          "symbol": "ZUSD"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6",
+          "symbol": "AUDD"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDJJQLCW6GFVUXJOXXONVC6KHPTY4RFMDKFBAP6SHWVKICXPRS4RSIKY",
+          "symbol": "EURS"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDOZE45WZ67M6DNO577SKX3AG6N3I3Y6HZNA63APVYEAF2X6Q6P6V5G6",
+          "symbol": "VCHF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDHNIO6IJ7EBFUDVALSE347YYNV3RKFB3Y5NZ3W4RH4QP4IS56MGSI5E",
+          "symbol": "VEUR"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBNJ54GNIRXBRB2P7PVKI7LVUBVR4ATTK6QDPZZKHM47VAP3CSJ7VYNB",
+          "symbol": "abUSDC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CC6EBYOGHV6Y4DRTQC43K5JXVVF5GFJT5X763LTXHCSZKBDYQ2CTU4RL",
+          "symbol": "aeUSDC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CB7VCORLWN5N4ZUTKSK7OQN6JC5ENKBK6NSKUZDEEPFMJGMH3U6AAIK4",
+          "symbol": "apUSDC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDV5AXARL6BNJKOT5TF7QRY6VC6NPKC7ORALAEFQ6HZZSF6X3VL5FSAA",
+          "symbol": "apUSDT"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CD2XQB4EVZGM4UTT52PM4335S5BU43DCN2GJESJ5A6OOCWC23D5MD3C5",
+          "symbol": "asUSDC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBUQVUWV6TYMA2VPAZVKHHASIFNHKT4RP7D7XMBAEZ5UMGPZYIWUQC3G",
+          "symbol": "abBNB"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B",
+          "symbol": "ARS"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF",
+          "symbol": "PEN"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDFMLT27STN32KZTZGT4DAAD6Z6YYDODA5KTGZ2333RFJYM77MOXHOZ6",
+          "symbol": "ARSX"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBAANNZVSOH6I42ZVVFTVB2JNVSHVBYUDWGGJHB4BLCXARYTNN3ODU3F",
+          "symbol": "KES"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDJ2ZXLXJEN4O7JJDC2DKX524LFMKFVWV4M722CBE3KHPFJWQSHM3RQN",
+          "symbol": "RWF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCZW2OHF4X5G5HWGWXU7LHT5QXIYYMNCZG74YYCLO3DXDTIWF45RJ543",
+          "symbol": "acCELO"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAAP5SVCSZBUC4VWR2FQTROXEIC3PGLAXCNFFGA22BJRNNK7AR5RUN3K",
+          "symbol": "aeETH"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDRRBUXO43BOQLUVZCRWUVEDIW56WC243RKYVKDCYZ6B5MQOR6N5TLTJ",
+          "symbol": "apMATIC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDOYXOTUFLLST7JDECAMP64XSSOSVTHD4E6D7CHCKIO23VSVY5ECQNPA",
+          "symbol": "asSOL"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CD2GNQFE3GRUY5LRE5WT26OQIUBUQ5YKRVDRQ3FWCW7A7NZAPPFIHFAY",
+          "symbol": "TZS"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY",
+          "symbol": "CLPX"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX",
+          "symbol": "IDRT"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV",
+          "symbol": null
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBI5PFS3NQ6ZBXFO622DU5BNCPO2J7GW4XYN27DSA4YRTPJU63AQPDC7",
+          "symbol": null
+        },
+        {
+          "type": "Stellar",
+          "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL",
+          "symbol": "XCHF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBBEPK2EKUTFPHU3T5MYEOME25P2RTIRSNPR6VSOMU3SZ3HXIMORBNZU",
+          "symbol": null
+        },
+        {
+          "type": "Stellar",
+          "contract": "CC5MUJYOPXGPDXJNOFG7SKLZSPDWJBTTSWUZEYPMTRJBJ3J6G5REPSVN",
+          "symbol": "MBRL"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDIA2WBXIDLXYNL4IU55K77BUZHTC5E65ZGCOXEAEJDIW4XLHZHCSC7X",
+          "symbol": "BRLT"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDN7CMIQKWF2KVZ4RW5TW34MMALQ66TFAWJKMDQJ24NWBLDIG7MXRAAA",
+          "symbol": null
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+          "symbol": "SolvBTC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "symbol": "PYUSD"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "symbol": "USDT0"
+        }
+      ]
+    },
+    {
+      "id": "CCRVIC2R4W5XZTVBPQR4UNGZAFSVIFDLD64B6RPX2262F36P4ISEE2F7",
+      "name": "Reflector Stellar DEX (1 min)",
+      "quote": "USDC",
+      "assets": [
+        {
+          "type": "Stellar",
+          "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7",
+          "symbol": "XRP"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL",
+          "symbol": "XCHF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6",
+          "symbol": "AUDD"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "symbol": "CETES"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "symbol": "XLM"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "symbol": "AQUA"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CAYRSHFUI5O3DCM7D5Q5X4Z6ERTST46JPUGI5DLMZ5YYFPL3PJSZHN77",
+          "symbol": "UAH"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CA67EQNWGPGXHVT6E4HQ65WEV54KFDB6HJDHVCJM33VKZ7XKR5MN3KPJ",
+          "symbol": "GYEN"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBAANNZVSOH6I42ZVVFTVB2JNVSHVBYUDWGGJHB4BLCXARYTNN3ODU3F",
+          "symbol": "KES"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM",
+          "symbol": "BTCLN"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA",
+          "symbol": "XRF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "symbol": "USTRY"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU",
+          "symbol": "EURC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+          "symbol": "USDGLO"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+          "symbol": "KALE"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B",
+          "symbol": "ARS"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF",
+          "symbol": "PEN"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2",
+          "symbol": "ARST"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CC5MUJYOPXGPDXJNOFG7SKLZSPDWJBTTSWUZEYPMTRJBJ3J6G5REPSVN",
+          "symbol": "MBRL"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDANHN6OUDZNFWDCEU6ZWCIC4DPHVFXP3QPARHALFOF26HLC45JWRTWP",
+          "symbol": "ZUSD"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDFMLT27STN32KZTZGT4DAAD6Z6YYDODA5KTGZ2333RFJYM77MOXHOZ6",
+          "symbol": "ARSX"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDHNIO6IJ7EBFUDVALSE347YYNV3RKFB3Y5NZ3W4RH4QP4IS56MGSI5E",
+          "symbol": "VEUR"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDIA2WBXIDLXYNL4IU55K77BUZHTC5E65ZGCOXEAEJDIW4XLHZHCSC7X",
+          "symbol": "BRLT"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDJJQLCW6GFVUXJOXXONVC6KHPTY4RFMDKFBAP6SHWVKICXPRS4RSIKY",
+          "symbol": "EURS"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDJ2ZXLXJEN4O7JJDC2DKX524LFMKFVWV4M722CBE3KHPFJWQSHM3RQN",
+          "symbol": "RWF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4",
+          "symbol": "yUSDC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDOZE45WZ67M6DNO577SKX3AG6N3I3Y6HZNA63APVYEAF2X6Q6P6V5G6",
+          "symbol": "VCHF"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "symbol": "EURC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX",
+          "symbol": "IDRT"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+          "symbol": "TESOURO"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+          "symbol": "SolvBTC"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "symbol": "PYUSD"
+        },
+        {
+          "type": "Stellar",
+          "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "symbol": "USDT0"
+        }
+      ]
+    }
+  ],
+  "chainlink": {
+    "proxy": "CDQBHEUGLDHMSUHG4IH33RJBUTMNCZOT4JIAQR4WZFRDZW6DR6S32ZLZ",
+    "feeds": [
+      {
+        "key": "XLM",
+        "name": "XLM / USD",
+        "id": "017be2f55a000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "BTC",
+        "name": "BTC / USD",
+        "id": "01a0b4d920000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "ETH",
+        "name": "ETH / USD",
+        "id": "01d585327c000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "LINK",
+        "name": "LINK / USD",
+        "id": "0101199b3b000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "USDT",
+        "name": "USDT / USD",
+        "id": "016d06ebb6000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "USDC",
+        "name": "USDC / USD",
+        "id": "01a80ff216000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "EURC",
+        "name": "EURC / USD",
+        "id": "01962615c3000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "XAUM",
+        "name": "XAUM Reference Rate (gold)",
+        "id": "0197aabf9c000332",
+        "deviation": 0.1
+      },
+      {
+        "key": "FLHY",
+        "name": "FLHY / USD",
+        "id": "0142ac24bc000332",
+        "deviation": 0.5
+      },
+      {
+        "key": "USPC",
+        "name": "USPC NAV",
+        "id": "016e06407e000332",
+        "deviation": 0.5
+      }
+    ]
+  }
+}

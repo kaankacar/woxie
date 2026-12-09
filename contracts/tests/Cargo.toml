@@ -1,0 +1,17 @@
+[package]
+name = "agent-wallet-tests"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+stellar-accounts = { workspace = true }
+agent-account = { path = "../agent-account", features = ["testutils"] }
+recipient-policy = { path = "../recipient-policy", features = ["testutils"] }
+stake-policy = { path = "../stake-policy", features = ["testutils"] }
+tip-jar = { path = "../tip-jar", features = ["testutils"] }
+ed25519-dalek = { workspace = true }

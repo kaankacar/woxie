@@ -1,0 +1,886 @@
+/* The wallet's layout. Plain on purpose: one column, large type, a lot of empty space. */
+
+.screen {
+  max-width: 520px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 12px;
+}
+
+.wordmark {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.wordmark i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.link {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  color: var(--fg);
+}
+
+.back {
+  margin-left: -12px;
+}
+
+.title {
+  margin: 28px 0 8px;
+  font-size: clamp(32px, 9vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-quiet {
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+/* Home */
+.balance {
+  margin: clamp(36px, 12vh, 96px) 0 0;
+}
+
+.balance-amount {
+  font-size: clamp(64px, 21vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.balance-amount.is-loading {
+  color: var(--line);
+}
+
+.balance-meta {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.balance-meta b {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.section-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.empty-fund {
+  margin-top: 40px;
+}
+
+.empty-fund p {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.activity {
+  margin: 44px 0 0;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row-side {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.row-side .plus {
+  color: var(--accent);
+}
+
+.row small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Agent input */
+.ask {
+  position: sticky;
+  bottom: 0;
+  margin: 28px -22px 0;
+  padding: 14px 22px max(18px, env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+
+.ask form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.ask form:focus-within {
+  border-color: var(--muted);
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 17px;
+}
+
+.ask input::placeholder {
+  color: var(--muted);
+}
+
+.ask button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0a0a0b;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ask button:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Conversation */
+.thread {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.turn {
+  max-width: 92%;
+  font-size: 17px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.turn-user {
+  align-self: flex-end;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.turn-agent {
+  color: var(--fg);
+}
+
+.turn-note {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.turn-note a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.thinking {
+  display: inline-flex;
+  gap: 5px;
+  padding: 8px 0;
+}
+
+.thinking i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: blink 1.1s ease-in-out infinite;
+}
+
+.thinking i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.thinking i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Plan: what the wallet is about to do */
+.plan {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.plan[data-state="blocked"] {
+  border-color: var(--danger);
+}
+
+.plan-app {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.plan-line {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.plan-line.is-minor {
+  margin-top: 6px;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.plan-line .mono {
+  font-size: 13px;
+}
+
+.plan-status {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.plan[data-state="blocked"] .plan-status {
+  color: var(--danger);
+}
+
+.plan-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.plan-actions .btn {
+  flex: 1;
+  min-height: 48px;
+}
+
+/* Apps */
+.group {
+  margin-top: 36px;
+}
+
+.app {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.app:last-child {
+  border-bottom: 0;
+}
+
+.app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.app-name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.tag {
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.app p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.app .btn {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.meter {
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Sheet */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.72);
+}
+
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 26px 22px max(22px, env(safe-area-inset-bottom));
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--bg);
+  animation: rise 0.22s ease-out;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.sheet h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.facts {
+  margin: 22px 0;
+  padding: 0;
+}
+
+.facts div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 6px 0 0;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.facts dd.mono {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.note {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.warn {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.warn b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* Forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 17px;
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.field small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.address {
+  margin: 28px 0 18px;
+  font-family: var(--mono);
+  font-size: clamp(17px, 5.2vw, 22px);
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.amount-input {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 36px 0 28px;
+}
+
+.amount-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: clamp(56px, 18vw, 88px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount-input span {
+  font-size: 21px;
+  color: var(--muted);
+}
+
+/* Status line: what the wallet is doing, or what went wrong */
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: max(96px, calc(env(safe-area-inset-bottom) + 96px));
+  z-index: 30;
+  max-width: min(480px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 15px;
+  text-align: center;
+}
+
+.status[data-kind="error"] {
+  border-color: var(--danger);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Onboarding */
+.onboarding {
+  justify-content: flex-end;
+  gap: 28px;
+}
+
+.hero {
+  flex: 1;
+  min-height: 240px;
+  margin: 0 -22px;
+  position: relative;
+  cursor: pointer;
+}
+
+.hero > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.onboarding .title {
+  margin-top: 0;
+}
+
+.fine {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.boot {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+.boot i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.1s ease-in-out infinite;
+}
+
+/* Choices in a sheet */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.choice:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.choice-name {
+  display: block;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.choice-about {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* While the agent works, the send button stops it. */
+.ask button.is-stop {
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.plan-status a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Network name next to the balance. Mainnet is real money, so it stands out. */
+.net[data-net="mainnet"] {
+  color: var(--accent);
+}
+
+/* App icons in lists */
+.app-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+/* KALE Farm */
+.kale {
+  margin-top: 32px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.kale.is-compact {
+  margin-top: 0;
+}
+
+.kale-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kale-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 24px;
+}
+
+.kale-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.kale-name {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kale-balance {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kale .kale-go {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.kale-status {
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.kale-status[data-phase="failed"] {
+  color: var(--danger);
+}
+
+.kale-status[data-phase="working"]::before,
+.kale-status[data-phase="sending"]::before,
+.kale-status[data-phase="planting"]::before,
+.kale-status[data-phase="waiting"]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+  animation: blink 1.1s ease-in-out infinite;
+}
+
+.kale-detail {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kale-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.kale .kale-now {
+  margin: 4px 0 0 -12px;
+  color: var(--accent);
+}
+
+.kale-invite {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 32px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.kale-invite > span:first-child {
+  font-size: 28px;
+}
+
+.kale-invite b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}

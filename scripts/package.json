@@ -1,0 +1,34 @@
+{
+  "name": "@agent-wallet/scripts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "deploy:testnet": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local deploy.ts testnet",
+    "e2e:testnet": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local e2e-testnet.ts",
+    "typecheck": "tsc --noEmit",
+    "setup:env": "tsx setup-env.ts",
+    "check:spike": "tsx spike-check.ts",
+    "check:app": "tsx app-check.ts",
+    "make:icons": "tsx make-icons.ts",
+    "deploy:mainnet": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local deploy.ts mainnet",
+    "check:apps": "tsx apps-check.ts",
+    "kale:mainnet": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local kale-mainnet.ts",
+    "check:tractor": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local tractor-check.ts",
+    "check:stake": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local stake-check.ts",
+    "check:notify": "tsx notify-check.ts",
+    "check:pq": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local pq-check.ts",
+    "check:pq-ui": "tsx pq-ui-check.ts"
+  },
+  "dependencies": {
+    "@agent-wallet/api": "workspace:*",
+    "@agent-wallet/core": "workspace:*",
+    "@stellar/stellar-sdk": "17.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

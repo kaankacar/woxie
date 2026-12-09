@@ -1,0 +1,31 @@
+{
+  "name": "agent-wallet",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.6.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @agent-wallet/web --filter @agent-wallet/api dev",
+    "build": "pnpm --filter @agent-wallet/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test:contracts": "cd contracts && cargo test",
+    "deploy:testnet": "pnpm --filter @agent-wallet/scripts deploy:testnet",
+    "e2e:testnet": "pnpm --filter @agent-wallet/scripts e2e:testnet",
+    "setup:env": "pnpm --filter @agent-wallet/scripts setup:env",
+    "test": "pnpm --filter @agent-wallet/core test && pnpm test:contracts",
+    "check:spike": "pnpm --filter @agent-wallet/scripts check:spike",
+    "check:app": "pnpm --filter @agent-wallet/scripts check:app",
+    "deploy:vercel": "./scripts/deploy-vercel.sh",
+    "deploy:mainnet": "pnpm --filter @agent-wallet/scripts deploy:mainnet",
+    "check:apps": "pnpm --filter @agent-wallet/scripts check:apps",
+    "kale:mainnet": "pnpm --filter @agent-wallet/scripts kale:mainnet",
+    "check:tractor": "pnpm --filter @agent-wallet/scripts check:tractor",
+    "check:stake": "pnpm --filter @agent-wallet/scripts check:stake",
+    "check:notify": "pnpm --filter @agent-wallet/scripts check:notify",
+    "check:pq": "pnpm --filter @agent-wallet/scripts check:pq",
+    "check:pq-ui": "pnpm --filter @agent-wallet/scripts check:pq-ui"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
