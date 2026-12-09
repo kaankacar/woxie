@@ -232,4 +232,4 @@ The owner sits behind one interface (`OwnerSigner` in `packages/core/src/owner.t
 
 ## License
 
-MIT. Use it however you like. See `LICENSE`.
+0BSD. Use it however you like, with no conditions. See `LICENSE`.
