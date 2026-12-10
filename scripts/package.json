@@ -18,6 +18,8 @@
     "check:stake": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local stake-check.ts",
     "check:notify": "tsx notify-check.ts",
     "check:report": "tsx report-check.ts",
+    "check:launch": "tsx launch-check.ts",
+    "launch:assets": "tsx launch-assets.ts",
     "check:pq": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local pq-check.ts",
     "check:pq-ui": "tsx pq-ui-check.ts"
   },

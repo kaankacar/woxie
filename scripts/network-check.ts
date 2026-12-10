@@ -23,7 +23,7 @@ try {
     const page = await context.newPage();
     page.on("pageerror", (error) => console.log("  [page error]", String(error).slice(0, 300)));
     await page.goto(`${ORIGIN}/?network=${start}&wallet=test&walletNetwork=${wallet}`);
-    await page.getByRole("button", { name: "Continue with Varial or LOBSTR" }).click({ timeout: 30_000 });
+    await page.getByRole("button", { name: "Continue with Varial" }).click({ timeout: 30_000 });
     // The page reloads onto the wallet's network and finishes the login there.
     const pill = page.locator(".net-pill");
     await pill.waitFor({ timeout: LONG });

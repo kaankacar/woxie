@@ -23,6 +23,7 @@
     "check:stake": "pnpm --filter @agent-wallet/scripts check:stake",
     "check:notify": "pnpm --filter @agent-wallet/scripts check:notify",
     "check:report": "pnpm --filter @agent-wallet/scripts check:report",
+    "check:launch": "pnpm --filter @agent-wallet/scripts check:launch",
     "check:pq": "pnpm --filter @agent-wallet/scripts check:pq",
     "check:pq-ui": "pnpm --filter @agent-wallet/scripts check:pq-ui"
   },

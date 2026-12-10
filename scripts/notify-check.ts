@@ -86,7 +86,7 @@ async function openSettings(): Promise<void> {
 try {
   step("Log in");
   await page.goto(PASSKEY ? `${ORIGIN}/?owner=passkey` : `${ORIGIN}/?network=testnet&wallet=test`);
-  await page.getByRole("button", { name: PASSKEY ? "Create wallet" : "Continue with Varial or LOBSTR" }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: PASSKEY ? "Create wallet" : "Continue with Varial" }).click({ timeout: 30_000 });
   await page.locator(".balance-meta", { hasText: "XLM" }).waitFor({ timeout: LONG });
   ok("wallet ready");
 

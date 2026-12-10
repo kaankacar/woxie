@@ -6,7 +6,7 @@ import { useWallet } from "../wallet/store";
 import { usingTestWallet } from "../wallets/connection";
 import { type WalletId, detectEnvironment, environmentName } from "../wallets/providers";
 
-/** The login. The user's own wallet (Varial or LOBSTR) is the only way in. */
+/** The login. The user's own Varial wallet is the only way in. */
 export function Onboarding() {
   const loginWithWallet = useWallet((state) => state.loginWithWallet);
   const createWallet = useWallet((state) => state.createWallet);
@@ -14,7 +14,7 @@ export function Onboarding() {
   const [picking, setPicking] = useState(false);
   const busy = working !== null;
 
-  // Inside Varial's or LOBSTR's own browser there is nothing to pick.
+  // Inside Varial's own browser there is nothing to pick.
   const inWallet = environmentName(detectEnvironment());
   // Developer path only: `?owner=passkey` or `?owner=device-key` keeps the other owner kinds testable.
   const developerKind = ownerKind();
@@ -43,7 +43,7 @@ export function Onboarding() {
 
       <div className="stack">
         <button className="btn btn-primary btn-block" disabled={busy} onClick={start}>
-          {working ?? (inWallet ? `Continue with ${inWallet}` : "Continue with Varial or LOBSTR")}
+          {working ?? (inWallet ? `Continue with ${inWallet}` : "Continue with Varial")}
         </button>
         {developerKind !== "wallet" ? (
           <button className="btn btn-quiet btn-block" disabled={busy} onClick={() => createWallet(developerKind)}>

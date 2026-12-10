@@ -29,7 +29,7 @@ const sheet = (name: string) => page.getByRole("dialog", { name });
 const log = (t: string) => console.log("  " + t);
 try {
   await page.goto(`${ORIGIN}/?network=testnet&wallet=test`);
-  await page.getByRole("button", { name: "Continue with Varial or LOBSTR" }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Continue with Varial" }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Get test XLM" }).waitFor({ timeout: 120_000 });
   await page.getByRole("button", { name: "Get test XLM" }).click();
   await page.locator(".balance-amount", { hasText: /10,?000/ }).waitFor({ timeout: 90_000 });

@@ -18,8 +18,8 @@ export function NetworkSheet({ onClose }: { onClose: () => void }) {
       </p>
       <p className="note" style={{ marginTop: 16 }}>
         {other === "mainnet"
-          ? "Set your wallet app (Varial or LOBSTR) to Mainnet, then switch. Mainnet uses real XLM."
-          : "Set your wallet app to Testnet, then switch. LOBSTR has no testnet; use Varial."}
+          ? "Set Varial to Mainnet, then switch. Mainnet uses real XLM."
+          : "Set Varial to Testnet, then switch."}
       </p>
       <div className="stack" style={{ marginTop: 20 }}>
         <button className="btn btn-primary btn-block" onClick={() => switchNetwork(other)}>

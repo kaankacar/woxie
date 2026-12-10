@@ -258,7 +258,7 @@ function RecoverSheet({ onClose, onDone }: { onClose: () => void; onDone: () => 
 export function PqSection() {
   const [status, setStatus] = useState<PqStatus | null | undefined>(undefined);
   const [sheet, setSheet] = useState<"on" | "resume" | "recover" | "home" | null>(null);
-  // Inside Varial's or LOBSTR's browser the passkey can't be used: setting up and owner actions happen elsewhere.
+  // Inside Varial's browser the passkey can't be used: setting up and owner actions happen elsewhere.
   const inApp = inAppBrowser();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);

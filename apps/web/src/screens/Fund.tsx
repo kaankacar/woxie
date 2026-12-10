@@ -87,7 +87,7 @@ export function Fund() {
           </>
         ) : (
           <button className="btn btn-primary btn-block" disabled={phase !== "idle"} onClick={() => setPicking(true)}>
-            {phase === "connecting" ? "Connecting…" : "Choose a wallet"}
+            {phase === "connecting" ? "Connecting…" : "Connect Varial"}
           </button>
         )}
       </div>
@@ -98,7 +98,9 @@ export function Fund() {
         </p>
       ) : null}
 
-      {picking ? <WalletPicker onPick={connect} onClose={() => setPicking(false)} /> : null}
+      {picking ? (
+        <WalletPicker onPick={connect} onClose={() => setPicking(false)} title="Add funds from Varial" about="Varial sends XLM to this wallet. You approve it there." />
+      ) : null}
     </main>
   );
 }

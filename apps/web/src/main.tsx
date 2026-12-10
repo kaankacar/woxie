@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./notify/homeScreen";
 import "./notify/badge";
+import "./launch/launch";
 import "./styles/base.css";
 import "./styles/app.css";
 import "./styles/shell.css";

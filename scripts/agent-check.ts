@@ -86,7 +86,7 @@ function expect(label: string, pass: boolean, turn: Turn): void {
 try {
   step("A funded testnet wallet with every app installed");
   await page.goto(`${ORIGIN}/?network=testnet&wallet=test`);
-  await page.getByRole("button", { name: "Continue with Varial or LOBSTR" }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Continue with Varial" }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Get test XLM" }).waitFor({ timeout: LONG });
   await page.getByRole("link", { name: "Receive" }).click();
   const wallet = (await page.getByTestId("address").innerText()).trim();

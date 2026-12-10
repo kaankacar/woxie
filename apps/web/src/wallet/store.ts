@@ -52,7 +52,7 @@ interface WalletState {
   error: string | null;
 
   boot(): Promise<void>;
-  /** Logs in with Varial or LOBSTR. The app moves to the network that wallet is on. */
+  /** Logs in with Varial. The app moves to the network Varial is on. */
   loginWithWallet(id: WalletId): Promise<void>;
   /** Opens or makes the account for an owner of the given kind. */
   createWallet(kind: OwnerKind): Promise<void>;

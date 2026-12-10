@@ -2,18 +2,29 @@ import { useEffect, useState } from "react";
 import { type WalletChoice, type WalletId, walletChoices } from "../wallets/providers";
 import { Sheet } from "./Sheet";
 
-/** Lets the user choose how to reach their wallet: an extension here, or a wallet on their phone. */
-export function WalletPicker({ onPick, onClose }: { onPick: (id: WalletId) => void; onClose: () => void }) {
+/** Lets the user reach Varial: on their phone through WalletConnect, or its extension when this browser has it. */
+export function WalletPicker({
+  onPick,
+  onClose,
+  title = "Log in with Varial",
+  about = "Your Varial account becomes the owner of this wallet.",
+}: {
+  onPick: (id: WalletId) => void;
+  onClose: () => void;
+  title?: string;
+  about?: string;
+}) {
   const [choices, setChoices] = useState<WalletChoice[] | null>(null);
 
   useEffect(() => {
-    void walletChoices().then(setChoices);
+    // An extension this browser doesn't have is not a choice. On a phone, only WalletConnect is left.
+    void walletChoices().then((all) => setChoices(all.filter((choice) => choice.available)));
   }, []);
 
   return (
-    <Sheet label="Choose a wallet" onClose={onClose}>
-      <h2>Choose a wallet</h2>
-      <p className="lede">Your wallet's account becomes the owner of this wallet.</p>
+    <Sheet label={title} onClose={onClose}>
+      <h2>{title}</h2>
+      <p className="lede">{about}</p>
       <div className="choices">
         {choices === null ? <p className="note">Looking for wallets…</p> : null}
         {choices?.map((choice) => (

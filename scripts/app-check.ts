@@ -85,7 +85,7 @@ try {
   step(WALLET_MODE ? "Onboarding: log in with a wallet (its G account becomes the owner)" : "Onboarding: create a wallet with a passkey");
   const started = Date.now();
   await page.goto(WALLET_MODE ? `${ORIGIN}/?wallet=test` : `${ORIGIN}/?owner=passkey`);
-  const entry = page.getByRole("button", { name: WALLET_MODE ? "Continue with Varial or LOBSTR" : "Create wallet" });
+  const entry = page.getByRole("button", { name: WALLET_MODE ? "Continue with Varial" : "Create wallet" });
   await entry.waitFor({ timeout: 20_000 });
   await page.waitForTimeout(3_200); // let the intro finish, for the screenshot
   await shot("01-onboarding");
@@ -114,14 +114,14 @@ try {
   await shot("04-home-funded");
 
   if (!WALLET_MODE) {
-    step("Add funds: the wallet picker offers Varial, LOBSTR, and a phone wallet");
+    step("Add funds: the wallet picker offers Varial only");
     await page.getByRole("link", { name: "Receive" }).click();
     await page.getByRole("link", { name: "Add funds from your wallet app" }).click();
-    await page.getByRole("button", { name: "Choose a wallet" }).click();
+    await page.getByRole("button", { name: "Connect Varial" }).click();
     const sheet = page.getByRole("dialog");
-    await sheet.getByText("Wallet on your phone").waitFor({ timeout: 30_000 });
+    await sheet.getByText("Varial on your phone").waitFor({ timeout: 30_000 });
     const picker = await sheet.innerText();
-    if (picker.includes("Varial") && picker.includes("LOBSTR")) ok("picker lists Varial, LOBSTR, and a phone wallet");
+    if (picker.includes("Varial on your phone") && !/lobstr/i.test(picker)) ok("picker lists Varial on your phone, and no other wallet");
     else bad(`unexpected picker: ${picker.replace(/\n+/g, " | ").slice(0, 200)}`);
     if (/freighter/i.test(picker)) bad('the picker still says "Freighter"');
     await page.waitForTimeout(400);

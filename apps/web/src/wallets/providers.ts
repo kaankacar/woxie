@@ -2,8 +2,8 @@ import { NETWORKS, type NetworkId } from "@agent-wallet/core";
 import { APP_NAME, NETWORK, WALLETCONNECT_PROJECT_ID } from "../config";
 import { NETWORK_CHOSEN } from "../network";
 
-/** How the wallet is reached: a browser extension, or WalletConnect for a wallet on a phone. */
-export type WalletId = "varial" | "lobstr" | "walletconnect";
+/** How Varial is reached: its browser extension (also inside Varial's own app browser), or WalletConnect. */
+export type WalletId = "varial" | "walletconnect";
 
 /** A connected wallet: its account, and the network that account is on. */
 export interface WalletSession {
@@ -36,25 +36,25 @@ export interface WalletChoice {
 }
 
 /** Where the app is running. Inside a wallet's own browser there is no wallet to pick. */
-export type WalletEnvironment = "varial-in-app" | "lobstr-in-app" | "browser";
+export type WalletEnvironment = "varial-in-app" | "browser";
 
 export function detectEnvironment(): WalletEnvironment {
   // Varial's in-app browser injects this object. Its provider field still says "freighter".
   const injected = (window as unknown as { stellar?: { platform?: string } }).stellar;
   if (injected?.platform === "mobile") return "varial-in-app";
-  if (/lobstr/i.test(navigator.userAgent)) return "lobstr-in-app";
   return "browser";
 }
 
-export const environmentName = (environment: WalletEnvironment) =>
-  environment === "varial-in-app" ? "Varial" : environment === "lobstr-in-app" ? "LOBSTR" : null;
+export const environmentName = (environment: WalletEnvironment) => (environment === "varial-in-app" ? "Varial" : null);
 
 const CHAINS: Record<NetworkId, string> = { mainnet: "stellar:pubnet", testnet: "stellar:testnet" };
 const SIGN_METHOD = "stellar_signXDR";
 
 // Each provider loads on first use. They are large, and most visits need one of them at most.
 const varial = () => import("@creit-tech/stellar-wallets-kit/modules/varial").then((m) => new m.VarialModule());
-const lobstr = () => import("@creit-tech/stellar-wallets-kit/modules/lobstr").then((m) => new m.LobstrModule());
+
+/** Varial's listing in the WalletConnect (Reown) wallet directory. See docs.varialwallet.com, "Featuring Varial". */
+const VARIAL_WALLETCONNECT_ID = "997a355c8f682468706a76cff1b004a7115f505fb962dac54b6e9b442dd1c380";
 
 type WalletConnect = InstanceType<typeof import("@creit-tech/stellar-wallets-kit/modules/wallet-connect").WalletConnectModule>;
 let walletConnectPromise: Promise<WalletConnect> | null = null;
@@ -74,6 +74,16 @@ function walletConnect(): Promise<WalletConnect> {
         icons: [`${window.location.origin}/icon-192.png`],
       },
       allowedChains: [WalletConnectTargetChain.PUBLIC, WalletConnectTargetChain.TESTNET],
+      // The modal lists Varial only: no other wallets, no "All wallets", no browser wallets.
+      appKitOptions: {
+        featuredWalletIds: [VARIAL_WALLETCONNECT_ID],
+        includeWalletIds: [VARIAL_WALLETCONNECT_ID],
+        allWallets: "HIDE",
+        enableWalletGuide: false,
+        enableInjected: false,
+        enableEIP6963: false,
+        enableCoinbase: false,
+      } as unknown as ConstructorParameters<typeof WalletConnectModule>[0]["appKitOptions"],
     });
     // The client is ready a moment after the module is made.
     for (let waited = 0; !(await module.isAvailable()); waited += 100) {
@@ -94,14 +104,12 @@ function networkOfPassphrase(passphrase: string): NetworkId {
 
 /** The wallets a normal browser can use, and whether each one is present. */
 export async function walletChoices(): Promise<WalletChoice[]> {
-  const [hasVarial, hasLobstr] = await Promise.all([
-    varial().then((m) => m.isAvailable()).catch(() => false),
-    lobstr().then((m) => m.isAvailable()).catch(() => false),
-  ]);
+  const hasVarial = await varial()
+    .then((m) => m.isAvailable())
+    .catch(() => false);
   return [
-    { id: "varial", name: "Varial", note: hasVarial ? "Browser extension" : "Extension not found in this browser", available: hasVarial },
-    { id: "lobstr", name: "LOBSTR", note: hasLobstr ? "Browser extension" : "Extension not found in this browser", available: hasLobstr },
-    { id: "walletconnect", name: "Wallet on your phone", note: "Varial or LOBSTR, through WalletConnect", available: true },
+    { id: "walletconnect", name: "Varial on your phone", note: "Through WalletConnect", available: true },
+    { id: "varial", name: "Varial extension", note: hasVarial ? "In this browser" : "Not found in this browser", available: hasVarial },
   ];
 }
 
@@ -112,13 +120,6 @@ export async function connectWallet(id: WalletId): Promise<WalletSession> {
     const { address } = await module.getAddress({});
     const { networkPassphrase } = await module.getNetwork();
     return { id, address, network: networkOfPassphrase(networkPassphrase) };
-  }
-
-  if (id === "lobstr") {
-    const module = await lobstr();
-    const { address } = await module.getAddress();
-    // LOBSTR has no testnet. Its accounts are mainnet accounts.
-    return { id, address, network: "mainnet" };
   }
 
   const module = await walletConnect();
@@ -157,9 +158,6 @@ export async function signWithWallet(session: WalletSession, envelopeXdr: string
   if (session.id === "varial") {
     const { signedTxXdr } = await (await varial()).signTransaction(envelopeXdr, { networkPassphrase, address: session.address });
     return signedTxXdr;
-  }
-  if (session.id === "lobstr") {
-    return (await (await lobstr()).signTransaction(envelopeXdr)).signedTxXdr;
   }
   const module = await walletConnect();
   if (!session.topic || !module.signClient.session.keys.includes(session.topic)) {

@@ -7,7 +7,7 @@ The prototype proves one claim: an agent can hold real spending power safely, be
 
 Live: https://woxie.vercel.app (testnet and mainnet)
 
-The login is the user's own wallet: Varial or LOBSTR. The app follows the network that wallet is on.
+The login is the user's own Varial wallet. The app follows the network that wallet is on.
 Not audited: keep amounts small. To run your own copy, see Run it below and `.env.example`.
 
 ## Run it
@@ -45,6 +45,8 @@ Phone wallets connect through WalletConnect. The Reown project id is in `apps/we
 | `pnpm check:tractor` | KaleFail Tractor on mainnet: enroll, owner approval, one run farms, a later run harvests, signed stop. `TRACTOR_URL=https://woxie.vercel.app` drives the real Vercel schedule. |
 | `pnpm check:notify` | Notifications in headless Chrome: the agent sets a price alert, the card turns notifications on, a test push, "Check now" fires price, balance and gold alerts, a reminder fires on time, turn off. `APP_URL=https://woxie.vercel.app OWNER=passkey` runs it on the hosted build, where the queue must send the reminder and fire a price alert with no "Check now". |
 | `pnpm check:report` | The morning KALE report and the icon badge in headless Chrome: the report of a mainnet wallet that farms with KaleFail Tractor arrives while Woxie is closed, the badge counts it, a second check sends nothing, and opening Woxie clears the badge. Reads only. |
+| `pnpm check:launch` | The phone touches in headless Chrome: the launch animation from the Home Screen (and not in a browser, on the first start, or with Reduce Motion), a tap skips it, Share address, and a login and WalletConnect modal with Varial only. |
+| `pnpm --filter @agent-wallet/scripts launch:assets` | Draws the app icons, the iPhone launch images and the launch blocks of `index.html` from `apps/web/src/launch/voxels.ts`. Run it after a change there. |
 | `pnpm check:stake` | KALE staking on mainnet: earn KALE, allow staking, over-limit and transfer refused by the account, a staked round returns the stake. |
 | `pnpm --filter @agent-wallet/scripts exec tsx agent-check.ts` | The agent across every testnet app, in Turkish and English: series, edits, blocks, refusals. Needs `pnpm dev`. |
 | `pnpm --filter @agent-wallet/scripts exec tsx network-check.ts` | Login follows the wallet's network, both ways. Needs `pnpm dev`. |
@@ -56,8 +58,7 @@ Phone wallets connect through WalletConnect. The Reown project id is in `apps/we
 The app reads the network from the wallet at login. The network pill on the home screen (and Settings) switches it by hand, for a wallet that changed network after login:
 
 - Varial extension: the network Varial is set to.
-- LOBSTR: always mainnet. LOBSTR has no testnet.
-- WalletConnect (phone wallets): the wallet answers with the network it is on.
+- WalletConnect (Varial on a phone): Varial answers with the network it is on.
 
 Each network has its own account, keys, apps, and backend routes (`/api/testnet/...`, `/api/mainnet/...`).
 `?network=mainnet` forces a network for development.
@@ -157,6 +158,14 @@ The agent sets alerts and reminders (`set_alert`, `cancel_alert`). They notify t
 - iPhone shows web notifications only for an app added to the Home Screen (iOS 16.4 and later). Settings has an "Add to Home Screen" button next to "Turn on notifications": it opens the browser's install prompt where there is one, and the steps for Safari otherwise.
 - Keys: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` in `.env`, copied to Vercel by `vercel-env.sh`.
 
+## On the phone
+
+- The mark is voxels: a white 3 × 3 × 3 cube in a lime ring of small cubes, with a lime dot (`apps/web/src/launch/voxels.ts`). The app icons, the iPhone launch images and the launch animation all come from it (`scripts/launch-assets.ts`).
+- Launch: iPhone shows the ring while Woxie loads. From the Home Screen, the 27 voxels of the cube drop in, the dot lands, and the app shows, in about a second (`src/launch/launch.ts`). A tap skips it. It does not play in a browser or inside Varial, with Reduce Motion, or on the first start (the onboarding intro plays then). If the script never runs, the launch screen hides itself after 6 s.
+- Receive has "Share address": the phone's share sheet, with the address and the exchange warning.
+- The Home Screen icon counts notifications that arrive while Woxie is closed (see Notifications).
+- iPhone may keep the icon and launch image from when Woxie was added to the Home Screen. To see new ones, remove Woxie from the Home Screen and add it again.
+
 ## Send to your wallet
 
 "Send to wallet" on the home screen (and the agent's `send_to_owner` tool, which only prepares a card) sends XLM or KALE from the C address to the owner's wallet app account. The owner approves it in the wallet app; the agent's key has no rule for it.
@@ -199,7 +208,7 @@ Only build output is uploaded. `./scripts/vercel-env.sh` copies the backend sett
 
 ## Who owns the account
 
-The owner is the user's own Stellar account in Varial or LOBSTR. Connecting the wallet is the login.
+The owner is the user's own Stellar account in Varial. Connecting Varial is the login.
 
 - The account's owner rule holds `Signer::Delegated(G address)`.
 - The account address follows from the G address. The account is deployed on first login, with no approval.
@@ -212,15 +221,17 @@ How the wallet is reached (`apps/web/src/wallets/providers.ts`):
 
 | Where the app runs | Connection |
 |---|---|
-| Inside Varial's or LOBSTR's own browser | WalletConnect, started at once |
-| Desktop browser | Varial or LOBSTR extension, or WalletConnect for a phone wallet |
-| Phone browser | WalletConnect |
+| Inside Varial's own browser | WalletConnect, started at once |
+| Phone browser or Home Screen | WalletConnect |
+| Desktop browser | The Varial extension, or WalletConnect for Varial on a phone |
+
+Varial is the only wallet. The WalletConnect modal lists Varial only (`includeWalletIds` with Varial's WalletConnect id, `allWallets: "HIDE"`, no browser wallets).
 
 The owner sits behind one interface (`OwnerSigner` in `packages/core/src/owner.ts`). Two other kinds are kept for tests: `?owner=passkey` (WebAuthn, through smart-account-kit) and `?owner=device-key` (an Ed25519 key on the device). With one of them selected, the first screen shows an extra "Create wallet" button.
 
 ## Known limits
 
-- Login with a real Varial or LOBSTR wallet is not tested by us. The flow passes with a stand-in key, and the WalletConnect window opens with the project id.
+- Login with a real Varial wallet is tested by hand on an iPhone (inside Varial and from the Home Screen). The automated checks use a stand-in key.
 - Owner-approved transactions on mainnet are fee-bumped by the backup fee payer, so the user pays nothing. The one exception: adding the KALE trustline to the user's own wallet app account is a classic transaction from that account (about 0.00001 XLM, plus the 0.5 XLM reserve every trustline holds).
 - The backup fee payer is one funded account. Heavy use can drain it; then owner actions wait for Channels capacity.
 - If the user changes network in their wallet after login, they switch with the network pill on the home screen.

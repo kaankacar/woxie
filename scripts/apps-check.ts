@@ -107,7 +107,7 @@ async function askRead(question: string): Promise<string> {
 try {
   step("Log in with a wallet and fund the account");
   await page.goto(PASSKEY ? `${ORIGIN}/?owner=passkey` : `${ORIGIN}/?wallet=test`);
-  await page.getByRole("button", { name: PASSKEY ? "Create wallet" : "Continue with Varial or LOBSTR" }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: PASSKEY ? "Create wallet" : "Continue with Varial" }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Get test XLM" }).waitFor({ timeout: LONG });
   await page.getByRole("link", { name: "Receive" }).click();
   const wallet = (await page.getByTestId("address").innerText()).trim();

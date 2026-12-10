@@ -17,6 +17,19 @@ export function Receive() {
 
   if (!account) return null;
 
+  // The phone's own share sheet (Messages, WhatsApp, Mail). Not every browser has one.
+  const canShare = typeof navigator.share === "function";
+  const share = async () => {
+    try {
+      await navigator.share({
+        title: "My Woxie address",
+        text: `My Woxie wallet address on Stellar ${NETWORK.name}:\n${account}\n\nSend from a wallet that supports C addresses, not from an exchange.`,
+      });
+    } catch {
+      // The user closed the share sheet.
+    }
+  };
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(account);
@@ -44,6 +57,12 @@ export function Receive() {
           <Icon name={copied ? "check" : "copy"} size={18} />
           <span style={{ marginLeft: 8 }}>{copied ? "Copied" : "Copy address"}</span>
         </button>
+        {canShare ? (
+          <button className="btn btn-block" onClick={() => void share()}>
+            <Icon name="share" size={18} />
+            <span style={{ marginLeft: 8 }}>Share address</span>
+          </button>
+        ) : null}
         <Link href="/fund" className="btn btn-block">
           Add funds from your wallet app
         </Link>

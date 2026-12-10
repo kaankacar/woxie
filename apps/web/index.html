@@ -11,8 +11,37 @@
     <meta name="apple-mobile-web-app-title" content="Woxie" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <title>Woxie</title>
+    <!-- launch-head:start (written by scripts/launch-assets.ts) -->
+    <style>
+      #launch{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:#0a0a0b;transition:opacity .22s ease;animation:launch-timeout 0s linear 6s forwards}
+      @media (display-mode: standalone){#launch{display:flex}}
+      html.standalone #launch{display:flex}
+      @media (prefers-reduced-motion: reduce){#launch{display:none!important}}
+      #launch svg{width:min(64vw,280px);height:auto;display:block}
+      #launch.done{opacity:0;pointer-events:none}
+      #launch .drop{animation:vox-drop .28s cubic-bezier(.3,.7,.4,1) var(--d) both}
+      @keyframes vox-drop{0%{transform:translateY(-150px);opacity:0}30%{opacity:1}78%{transform:translateY(4px)}100%{transform:translateY(0);opacity:1}}
+      @keyframes launch-timeout{to{opacity:0;visibility:hidden;pointer-events:none}}
+    </style>
+    <script>if (navigator.standalone) document.documentElement.classList.add("standalone");</script>
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/440x956@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/420x912@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/402x874@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/430x932@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/393x852@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/428x926@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/390x844@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/375x812@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/414x896@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/414x896@2.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/414x736@3.png" />
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/375x667@2.png" />
+    <!-- launch-head:end -->
   </head>
   <body>
+    <!-- launch-body:start (written by scripts/launch-assets.ts) -->
+    <div id="launch" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs><g id="vx-core"><polygon points="0,0 -23.09,-13.33 -23.09,-40 0,-26.67" fill="#c6c6ce" stroke="#0a0a0b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="0,0 23.09,-13.33 23.09,-40 0,-26.67" fill="#8c8c96" stroke="#0a0a0b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="0,-26.67 23.09,-40 0,-53.33 -23.09,-40" fill="#f4f4f6" stroke="#0a0a0b" stroke-width="1.6" stroke-linejoin="round"/></g><g id="vx-ring"><polygon points="0,0 -9.53,-5.5 -9.53,-16.5 0,-11" fill="#c8ff3e" stroke="#0a0a0b" stroke-width="0.9" stroke-linejoin="round"/><polygon points="0,0 9.53,-5.5 9.53,-16.5 0,-11" fill="#93c21f" stroke="#0a0a0b" stroke-width="0.9" stroke-linejoin="round"/><polygon points="0,-11 9.53,-16.5 0,-22 -9.53,-16.5" fill="#e6ff9a" stroke="#0a0a0b" stroke-width="0.9" stroke-linejoin="round"/></g><g id="vx-dot"><polygon points="0,0 -18.19,-10.5 -18.19,-31.5 0,-21" fill="#c8ff3e" stroke="#0a0a0b" stroke-width="1.2" stroke-linejoin="round"/><polygon points="0,0 18.19,-10.5 18.19,-31.5 0,-21" fill="#a6d62f" stroke="#0a0a0b" stroke-width="1.2" stroke-linejoin="round"/><polygon points="0,-21 18.19,-31.5 0,-42 -18.19,-31.5" fill="#f2ffc8" stroke="#0a0a0b" stroke-width="1.2" stroke-linejoin="round"/></g></defs><g><use href="#vx-ring" x="256" y="197"/><use href="#vx-ring" x="230.95" y="197.71"/><use href="#vx-ring" x="281.05" y="197.71"/><use href="#vx-ring" x="206.42" y="199.84"/><use href="#vx-ring" x="305.58" y="199.84"/><use href="#vx-ring" x="182.89" y="203.33"/><use href="#vx-ring" x="329.11" y="203.33"/><use href="#vx-ring" x="160.85" y="208.11"/><use href="#vx-ring" x="351.15" y="208.11"/><use href="#vx-ring" x="140.74" y="214.1"/><use href="#vx-ring" x="371.26" y="214.1"/><use href="#vx-ring" x="122.99" y="221.16"/><use href="#vx-ring" x="389.01" y="221.16"/><use href="#vx-ring" x="107.94" y="229.16"/><use href="#vx-ring" x="404.06" y="229.16"/><use href="#vx-ring" x="95.9" y="237.92"/><use href="#vx-ring" x="416.1" y="237.92"/><use href="#vx-ring" x="87.13" y="247.28"/><use href="#vx-ring" x="424.87" y="247.28"/><use href="#vx-ring" x="81.79" y="257.04"/><use href="#vx-ring" x="430.21" y="257.04"/></g><g id="launch-core"></g><g><use href="#vx-ring" x="432" y="267"/><use href="#vx-ring" x="80" y="267"/><use href="#vx-ring" x="430.21" y="276.96"/><use href="#vx-ring" x="81.79" y="276.96"/><use href="#vx-ring" x="424.87" y="286.72"/><use href="#vx-ring" x="87.13" y="286.72"/><use href="#vx-ring" x="416.1" y="296.08"/><use href="#vx-ring" x="95.9" y="296.08"/><use href="#vx-ring" x="404.06" y="304.84"/><use href="#vx-ring" x="107.94" y="304.84"/><use href="#vx-ring" x="389.01" y="312.84"/><use href="#vx-ring" x="122.99" y="312.84"/><use href="#vx-ring" x="371.26" y="319.9"/><use href="#vx-ring" x="140.74" y="319.9"/><use href="#vx-ring" x="351.15" y="325.89"/><use href="#vx-ring" x="160.85" y="325.89"/><use href="#vx-ring" x="329.11" y="330.67"/><use href="#vx-ring" x="182.89" y="330.67"/><use href="#vx-ring" x="305.58" y="334.16"/><use href="#vx-ring" x="206.42" y="334.16"/><use href="#vx-ring" x="281.05" y="336.29"/><use href="#vx-ring" x="230.95" y="336.29"/><use href="#vx-ring" x="256" y="337"/></g><g id="launch-dot"></g></svg></div>
+    <!-- launch-body:end -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

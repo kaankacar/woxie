@@ -7,7 +7,7 @@ import { deleteKey, loadOrCreateKey } from "./keyStore";
 export type OwnerKind = OwnerSigner["kind"];
 
 /**
- * The owner of a wallet is the user's own Stellar account, in Varial or LOBSTR ("wallet").
+ * The owner of a wallet is the user's own Stellar account, in Varial ("wallet").
  * The other kinds stay behind the same interface for tests and for a later change of mind:
  * `?owner=passkey` or `?owner=device-key` selects one on this device.
  */

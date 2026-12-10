@@ -96,7 +96,7 @@ async function sendDirect(source: Keypair, func: xdr.HostFunction, auth: xdr.Sor
 
 // ───────────────────────────────────────────────────────────────────────────
 
-// `--owner=wallet` runs the same flow with the owner in a Stellar wallet (a G account), as with Varial or LOBSTR.
+// `--owner=wallet` runs the same flow with the owner in a Stellar wallet (a G account), as with Varial.
 const walletOwner = process.argv.includes("--owner=wallet");
 let owner: OwnerSigner;
 if (walletOwner) {
