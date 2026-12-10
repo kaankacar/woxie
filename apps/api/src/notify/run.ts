@@ -6,16 +6,17 @@
  */
 import { Chain, NETWORKS, type NetworkId, address } from "@agent-wallet/core";
 import { backendFeePayer } from "../relay/route.js";
+import { farmedSince, getFarmer } from "../tractor/store.js";
 import { prices, refreshFeeds, usdText } from "./price.js";
-import { sendPush } from "./push.js";
-import type { BalanceAlert, PriceAlert, Reminder } from "./spec.js";
+import { type PushMessage, sendPush } from "./push.js";
+import type { BalanceAlert, FarmingSummary, PriceAlert, Reminder } from "./spec.js";
 import { type Device, type Routine, activeRoutines, claimReminder, unclaimReminder, updateRoutine } from "./store.js";
 
 const DAY_MS = 24 * 3600_000;
 /** The KALE token on mainnet. */
 const KALE_TOKEN = "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV";
 
-export type RoutineKind = "price" | "balance" | "reminder";
+export type RoutineKind = "price" | "balance" | "reminder" | "summary";
 
 export interface RunResult {
   checked: number;
@@ -68,10 +69,50 @@ export async function fireReminder(routine: Routine, device: Device, dueAt: stri
   return sent;
 }
 
+const kaleText = (stroops: bigint) => `${amountText(Number(stroops) / 1e7)} KALE`;
+
+/** The morning report for a wallet. Null when the tractor is off and did nothing: then there is nothing to tell. */
+export async function farmingReport(spec: FarmingSummary, now = Date.now()): Promise<PushMessage | null> {
+  const [farmer, farmed] = await Promise.all([getFarmer(spec.account), farmedSince(spec.account, new Date(now - DAY_MS))]);
+  const enabled = farmer?.enabled === true && farmer.network === "mainnet";
+  if (!enabled && farmed.worked === 0 && farmed.harvested === 0n) return null;
+  const held = await balance({ kind: "balance", account: spec.account, network: "mainnet", token: "KALE", direction: "above", target: 0 }).catch(
+    () => null,
+  );
+  const blocks = farmed.worked === 1 ? "1 block" : `${farmed.worked} blocks`;
+  const lines = [
+    farmed.worked === 0 && farmed.harvested === 0n
+      ? `KaleFail Tractor farmed no blocks in the last 24 hours.${farmer?.lastNote ? ` Last run: ${farmer.lastNote.slice(0, 120)}` : ""}`
+      : `In the last 24 hours KaleFail Tractor farmed ${blocks} and harvested ${kaleText(farmed.harvested)}.`,
+    held === null ? null : `You hold ${amountText(held)} KALE now.`,
+    enabled ? null : "KaleFail Tractor is off now.",
+  ];
+  return { title: "Morning KALE report", body: lines.filter(Boolean).join(" ") };
+}
+
+/** Sends one morning report if it is still due at `dueAt`. Safe to call twice: only one call sends. */
+async function fireSummary(routine: Routine, device: Device, dueAt: string): Promise<"sent" | "taken" | "nothing" | "failed"> {
+  if (!(await claimReminder(routine.id, dueAt, nextDaily(dueAt, Date.now())))) return "taken";
+  // Not delivered, or the report could not be made: the next run tries again.
+  let retry = true;
+  try {
+    const report = await farmingReport(routine.spec as FarmingSummary);
+    if (!report) {
+      retry = false;
+      return "nothing";
+    }
+    const sent = await sendPush(device, { ...report, url: "/", tag: `routine-${routine.id}` });
+    retry = !sent;
+    return sent ? "sent" : "failed";
+  } finally {
+    if (retry) await unclaimReminder(routine.id, dueAt).catch(() => undefined);
+  }
+}
+
 /** Checks active alerts. `kinds` limits which ones; `deviceId` limits to one device. */
 export async function runRoutines(options: { deviceId?: string; kinds?: RoutineKind[] } = {}): Promise<RunResult> {
   void refreshFeeds().catch(() => undefined);
-  const kinds = new Set<RoutineKind>(options.kinds ?? ["price", "balance", "reminder"]);
+  const kinds = new Set<RoutineKind>(options.kinds ?? ["price", "balance", "reminder", "summary"]);
   const due = (await activeRoutines(options.deviceId)).filter(({ routine }) => kinds.has(routine.spec.kind));
   const result: RunResult = { checked: due.length, sent: 0, notes: [] };
   if (due.length === 0) return result;
@@ -131,6 +172,12 @@ export async function runRoutines(options: { deviceId?: string; kinds?: RoutineK
       }
 
       if (!routine.nextAt || new Date(routine.nextAt).getTime() > now) continue;
+      if (spec.kind === "summary") {
+        const outcome = await fireSummary(routine, device, routine.nextAt);
+        if (outcome === "sent") result.sent += 1;
+        result.notes.push(`#${routine.id}: morning report ${outcome}`);
+        continue;
+      }
       const sent = await fireReminder(routine, device, routine.nextAt);
       if (sent) result.sent += 1;
       result.notes.push(`#${routine.id}: reminder ${sent ? "sent" : "already sent or not delivered"}`);

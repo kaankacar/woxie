@@ -105,6 +105,17 @@ export async function recordHarvest(account: string, block: number, reward: bigi
   }
 }
 
+/** What the tractor did for a wallet since a time: blocks worked, and KALE harvested in stroops. */
+export async function farmedSince(account: string, since: Date): Promise<{ worked: number; harvested: bigint }> {
+  const sql = await db();
+  const rows = (await sql`
+    SELECT
+      count(*) FILTER (WHERE worked_at > ${since.toISOString()}::timestamptz)::int AS worked,
+      COALESCE(sum(reward) FILTER (WHERE harvested_at > ${since.toISOString()}::timestamptz AND reward > 0), 0)::text AS harvested
+    FROM tractor_pails WHERE account = ${account}`) as Row[];
+  return { worked: Number(rows[0]?.worked ?? 0), harvested: BigInt(String(rows[0]?.harvested ?? "0").split(".")[0]) };
+}
+
 export interface PailRow {
   block: number;
   zeros: number | null;

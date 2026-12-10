@@ -28,6 +28,7 @@ const isPushEndpoint = (value: unknown): value is string => {
 const view = (routine: Awaited<ReturnType<typeof listRoutines>>[number]) => ({
   id: routine.id,
   kind: routine.spec.kind,
+  account: "account" in routine.spec ? routine.spec.account : null,
   label: routine.label,
   active: routine.active,
   nextAt: routine.nextAt,
@@ -124,6 +125,18 @@ notify.post("/alerts", async (c) => {
   if (!found?.known) return c.json({ error: "Turn on notifications first." }, 404);
   const spec = parseAlert(found.body.alert);
   if (typeof spec === "string") return c.json({ error: spec }, 400);
+  if (spec.kind === "summary") {
+    // One morning report per wallet on a device. The 15-minute schedule sends it; it needs no queue.
+    const existing = (await listRoutines(found.id)).find(
+      (routine) => routine.active && routine.spec.kind === "summary" && routine.spec.account === spec.account,
+    );
+    if (existing) return c.json({ alert: view(existing) });
+    try {
+      return c.json({ alert: view(await addRoutine(found.id, spec)) });
+    } catch (err) {
+      return c.json({ error: (err as Error).message }, 409);
+    }
+  }
   let routine: Awaited<ReturnType<typeof addRoutine>>;
   try {
     routine = await addRoutine(found.id, spec);

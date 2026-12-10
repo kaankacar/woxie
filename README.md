@@ -44,6 +44,7 @@ Phone wallets connect through WalletConnect. The Reown project id is in `apps/we
 | `pnpm --filter @agent-wallet/scripts exec tsx kale-app-check.ts` | KALE Farm through the real UI on mainnet: one-tap round, agent round, automatic harvest. Needs `pnpm dev`. |
 | `pnpm check:tractor` | KaleFail Tractor on mainnet: enroll, owner approval, one run farms, a later run harvests, signed stop. `TRACTOR_URL=https://woxie.vercel.app` drives the real Vercel schedule. |
 | `pnpm check:notify` | Notifications in headless Chrome: the agent sets a price alert, the card turns notifications on, a test push, "Check now" fires price, balance and gold alerts, a reminder fires on time, turn off. `APP_URL=https://woxie.vercel.app OWNER=passkey` runs it on the hosted build, where the queue must send the reminder and fire a price alert with no "Check now". |
+| `pnpm check:report` | The morning KALE report and the icon badge in headless Chrome: the report of a mainnet wallet that farms with KaleFail Tractor arrives while Woxie is closed, the badge counts it, a second check sends nothing, and opening Woxie clears the badge. Reads only. |
 | `pnpm check:stake` | KALE staking on mainnet: earn KALE, allow staking, over-limit and transfer refused by the account, a staked round returns the stake. |
 | `pnpm --filter @agent-wallet/scripts exec tsx agent-check.ts` | The agent across every testnet app, in Turkish and English: series, edits, blocks, refusals. Needs `pnpm dev`. |
 | `pnpm --filter @agent-wallet/scripts exec tsx network-check.ts` | Login follows the wallet's network, both ways. Needs `pnpm dev`. |
@@ -144,14 +145,15 @@ Why this is safe: the agent's KALE rule covers the farm contract only. A plant w
 
 The agent sets alerts and reminders (`set_alert`, `cancel_alert`). They notify the device through Web Push, even when the app is closed.
 
-- Kinds: a price alert (fires once), a balance alert on this wallet's XLM or KALE (fires once), and a reminder (once or every day).
+- Kinds: a price alert (fires once), a balance alert on this wallet's XLM or KALE (fires once), a reminder (once or every day), and the morning KALE report.
+- Morning KALE report: a switch in Settings (mainnet). Each morning around 08:00 it tells what KaleFail Tractor farmed in the last 24 hours and the wallet's KALE balance (`farmingReport` in `notify/run.ts`). The 15-minute schedule sends it, so it comes by about 08:30. Nothing is sent when the tractor is off and farmed nothing.
 - Prices: 90 feeds, all read by simulation (free, no key). `apps/api/src/notify/price.ts` builds them from `feeds.snapshot.json` (written by `scripts/feeds-snapshot.ts`) and adds assets an oracle lists later.
   - Reflector, four mainnet oracles: CEX & DEX (`CAFJZQWS…34DLN`, 16 crypto, USD), fiat (`CBKGPWGK…MCJZC`, 24 currencies and XAU gold, USD), Stellar DEX (`CALI2BYU…PLE6M`, 48 tokens, USDC) and Stellar DEX 1-minute (`CCRVIC2R…SEE2F7`, 33 tokens, USDC). They update every 5 minutes (the last one every minute).
   - Chainlink Data Feeds, one proxy (`CDQBHEUG…S32ZLZ`) with 10 feeds: XLM, BTC, ETH, LINK, USDT, USDC, EURC, XAUM, FLHY, USPC NAV. A feed updates when the price moves 0.1 to 0.5 %, or once a day.
   - A plain code means Reflector first, then Chainlink. `source: "chainlink"` picks Chainlink. "gold" means XAU; "TL" means TRY. Fiat feeds are the USD price of one unit.
 - Timing, through Vercel Queues (topic `woxie-alerts`, consumer `api/alerts.mjs`): each reminder is one delayed message, delivered at its time (measured: 2 s late). Price and balance alerts get a check every 5 minutes, a chain of messages with one idempotency key per slot. The 15-minute tractor schedule is the fallback: it checks everything and tops the queue up. "Check now" in Settings checks this device at once. The queue runs only on Vercel; locally, use "Check now".
 - Alerts belong to a device, not to the account. The device keeps a random token; the backend stores its hash, the push subscription, and the alerts (`push_devices`, `routines` in Neon). At most 20 active alerts per device. A reminder is claimed atomically, so the queue and the schedule never both send it.
-- `public/sw.js` only shows notifications. It has no fetch handler and caches nothing, so a deploy reaches phones at once. It replaced the old self-destroying worker and clears any old cache.
+- `public/sw.js` only shows notifications. It has no fetch handler and caches no pages, so a deploy reaches phones at once. It also counts notifications that arrive while Woxie is closed on the Home Screen icon (Badging API, one cache entry for the count); opening Woxie clears it (`src/notify/badge.ts`). It replaced the old self-destroying worker and clears any old cache.
 - iPhone shows web notifications only for an app added to the Home Screen (iOS 16.4 and later). Settings has an "Add to Home Screen" button next to "Turn on notifications": it opens the browser's install prompt where there is one, and the steps for Safari otherwise.
 - Keys: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` in `.env`, copied to Vercel by `vercel-env.sh`.
 

@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./notify/homeScreen";
+import "./notify/badge";
 import "./styles/base.css";
 import "./styles/app.css";
 import "./styles/shell.css";

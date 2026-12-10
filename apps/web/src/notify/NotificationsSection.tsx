@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { HomeScreenSheet } from "../components/HomeScreenSheet";
+import { NETWORK } from "../config";
+import { useWallet } from "../wallet/store";
 import { isStandalone, promptInstall, useInstallPrompt } from "./homeScreen";
-import { type AlertView, type PushState, useNotify } from "./notify";
+import { type AlertView, type PushState, nextMorning, timeZone, useNotify } from "./notify";
 
 const STATUS: Record<PushState, string> = {
   loading: "Checking this device…",
@@ -13,7 +15,7 @@ const STATUS: Record<PushState, string> = {
 };
 
 function alertStatus(alert: AlertView): string {
-  if (alert.active && alert.kind === "reminder" && alert.nextAt) {
+  if (alert.active && (alert.kind === "reminder" || alert.kind === "summary") && alert.nextAt) {
     return `Next: ${new Date(alert.nextAt).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`;
   }
   if (alert.active) return "Watching";
@@ -22,7 +24,8 @@ function alertStatus(alert: AlertView): string {
 
 /** Settings: turn notifications on, add the app to the Home Screen, and see the alerts. */
 export function NotificationsSection() {
-  const { state, alerts, refresh, enable, disable, test, removeAlert, checkNow } = useNotify();
+  const { state, alerts, refresh, enable, disable, test, addAlert, removeAlert, checkNow } = useNotify();
+  const account = useWallet((store) => store.account);
   const installEvent = useInstallPrompt((store) => store.event);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -64,6 +67,19 @@ export function NotificationsSection() {
   };
 
   const active = alerts.filter((alert) => alert.active);
+  // KALE and KaleFail Tractor are on mainnet only.
+  const reportAvailable = state === "on" && NETWORK.id === "mainnet" && account !== null;
+  const report = active.find((alert) => alert.kind === "summary" && alert.account === account) ?? null;
+
+  const toggleReport = (on: boolean) =>
+    void run("report", async () => {
+      if (on) {
+        await addAlert({ kind: "summary", account, network: "mainnet", at: nextMorning(), timeZone: timeZone() });
+        return "The morning report is on. The first one comes at 08:00.";
+      }
+      if (report) await removeAlert(report.id);
+      return "The morning report is off.";
+    });
 
   return (
     <>
@@ -91,6 +107,23 @@ export function NotificationsSection() {
             </button>
           )}
         </div>
+        {reportAvailable ? (
+          <label className="switch-row">
+            <span>
+              <b>Morning KALE report</b>
+              Each morning around 08:00: what KaleFail Tractor farmed in the last 24 hours, and your KALE balance.
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              className="switch"
+              checked={report !== null}
+              disabled={busy !== null}
+              onChange={(event) => toggleReport(event.target.checked)}
+              aria-label="Morning KALE report"
+            />
+          </label>
+        ) : null}
         {message ? (
           <p className="note" role="status">
             {message}

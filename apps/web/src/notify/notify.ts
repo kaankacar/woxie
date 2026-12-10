@@ -9,7 +9,9 @@ export type PushState = "loading" | "on" | "off" | "denied" | "needs-home-screen
 
 export interface AlertView {
   id: number;
-  kind: "price" | "reminder";
+  kind: "price" | "balance" | "reminder" | "summary";
+  /** The wallet a balance alert or a morning report is for. */
+  account: string | null;
   label: string;
   active: boolean;
   nextAt: string | null;
@@ -172,6 +174,14 @@ export const useNotify = create<Notify>((set, get) => ({
     return sent;
   },
 }));
+
+/** The next 08:00 on this phone's clock, as an ISO time. */
+export const nextMorning = (hour = 8): string => {
+  const at = new Date();
+  at.setHours(hour, 0, 0, 0);
+  if (at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
+  return at.toISOString();
+};
 
 /** The time zone alerts are set in. */
 export const timeZone = (): string => {

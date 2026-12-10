@@ -38,7 +38,18 @@ export interface Reminder {
   timeZone: string;
 }
 
-export type AlertSpec = PriceAlert | BalanceAlert | Reminder;
+/** Each morning: what KaleFail Tractor farmed for a wallet in the last 24 hours. */
+export interface FarmingSummary {
+  kind: "summary";
+  account: string;
+  network: "mainnet";
+  /** ISO time of the first report. It repeats every day. */
+  at: string;
+  /** IANA time zone the user set it in. Used for the label only. */
+  timeZone: string;
+}
+
+export type AlertSpec = PriceAlert | BalanceAlert | Reminder | FarmingSummary;
 
 const MAX_TEXT = 140;
 const YEAR_MS = 366 * 24 * 3600_000;
@@ -54,6 +65,16 @@ function validTimeZone(value: unknown): string {
 }
 
 const direction = (value: unknown) => (value === "above" || value === "below" ? value : null);
+
+/**
+ * A time in whole seconds. The database gives times back without milliseconds, and sending
+ * compares the stored time with the one read back, so a time with milliseconds would never match.
+ */
+function wholeSeconds(value: unknown): Date {
+  const at = new Date(typeof value === "string" ? value : NaN);
+  at.setMilliseconds(0);
+  return at;
+}
 
 /** Checks an alert. Returns the clean alert, or a sentence that says what is wrong. */
 export function parseAlert(raw: unknown, now = new Date()): AlertSpec | string {
@@ -86,14 +107,24 @@ export function parseAlert(raw: unknown, now = new Date()): AlertSpec | string {
     const text = typeof input.text === "string" ? input.text.trim().replace(/\s+/g, " ") : "";
     if (!text) return "A reminder needs a text.";
     if (text.length > MAX_TEXT) return `A reminder can have up to ${MAX_TEXT} characters.`;
-    const at = new Date(typeof input.at === "string" ? input.at : NaN);
+    const at = wholeSeconds(input.at);
     if (Number.isNaN(at.getTime())) return "The reminder needs a time, as an ISO date and time with its offset.";
     if (at.getTime() < now.getTime() - 60_000) return "That time is in the past.";
     if (at.getTime() > now.getTime() + YEAR_MS) return "A reminder can be at most a year ahead.";
     const repeat = input.repeat === "daily" ? "daily" : "none";
     return { kind: "reminder", text, at: at.toISOString(), repeat, timeZone: validTimeZone(input.timeZone) };
   }
-  return 'The kind must be "price", "balance", or "reminder".';
+  if (input.kind === "summary") {
+    const account = typeof input.account === "string" ? input.account : "";
+    if (!StrKey.isValidContract(account)) return "The morning report needs a wallet's C address.";
+    if (input.network !== "mainnet") return "The morning report is for KALE on mainnet only.";
+    const at = wholeSeconds(input.at);
+    if (Number.isNaN(at.getTime())) return "The morning report needs a time, as an ISO date and time with its offset.";
+    if (at.getTime() < now.getTime() - 60_000) return "That time is in the past.";
+    if (at.getTime() > now.getTime() + YEAR_MS) return "The first report can be at most a year ahead.";
+    return { kind: "summary", account, network: "mainnet", at: at.toISOString(), timeZone: validTimeZone(input.timeZone) };
+  }
+  return 'The kind must be "price", "balance", "reminder", or "summary".';
 }
 
 function timeText(iso: string, timeZone: string, withDate: boolean): string {
@@ -111,6 +142,7 @@ const amountText = (value: number) => value.toLocaleString("en-US", { maximumFra
 export function alertLabel(spec: AlertSpec): string {
   if (spec.kind === "price") return `${spec.asset} ${spec.direction} ${usdText(spec.target)}${spec.source === "chainlink" ? " (Chainlink)" : ""}`;
   if (spec.kind === "balance") return `${spec.token} balance ${spec.direction} ${amountText(spec.target)}`;
+  if (spec.kind === "summary") return `Morning KALE report, every day at ${timeText(spec.at, spec.timeZone, false)}`;
   const when = spec.repeat === "daily" ? `every day at ${timeText(spec.at, spec.timeZone, false)}` : timeText(spec.at, spec.timeZone, true);
   return `"${spec.text}" ${when}`;
 }

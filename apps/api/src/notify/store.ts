@@ -97,7 +97,7 @@ export async function addRoutine(deviceIdValue: string, spec: AlertSpec): Promis
     count: number;
   }[];
   if (count >= MAX_ACTIVE) throw new Error(`This device has ${MAX_ACTIVE} active alerts. Remove one first.`);
-  const nextAt = spec.kind === "reminder" ? spec.at : null;
+  const nextAt = spec.kind === "reminder" || spec.kind === "summary" ? spec.at : null;
   const rows = (await sql`
     INSERT INTO routines (device_id, kind, spec, label, next_at)
     VALUES (${deviceIdValue}, ${spec.kind}, ${JSON.stringify(spec)}::jsonb, ${alertLabel(spec)}, ${nextAt})

@@ -51,7 +51,7 @@ export async function queueTick(after = Date.now()): Promise<number | null> {
 
 /** True while some device has a price or balance alert. With none, the 5-minute chain stops. */
 export async function needsTicks(): Promise<boolean> {
-  return (await activeRoutines()).some(({ routine }) => routine.spec.kind !== "reminder");
+  return (await activeRoutines()).some(({ routine }) => routine.spec.kind === "price" || routine.spec.kind === "balance");
 }
 
 /** For the 15-minute schedule: queue reminders that came within reach, and keep the check chain alive. */
