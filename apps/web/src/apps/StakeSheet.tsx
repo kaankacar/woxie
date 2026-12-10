@@ -61,7 +61,7 @@ export function StakeSheet({ view, onClose }: { view: InstalledView; onClose: ()
         {hasRule
           ? " The daily limit is already set in your account."
           : " Your account will let the agent burn at most the daily limit, and never send KALE anywhere. You approve this once in your wallet."}
-        {" "}The cloud tractor farms with no stake for now.
+        {" "}KaleFail Tractor farms with no stake for now.
       </p>
 
       {error ? (

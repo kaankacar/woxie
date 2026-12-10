@@ -62,7 +62,7 @@ function TurnOnSheet({ onClose, onDone, resumeKey }: { onClose: () => void; onDo
             <li>Your wallet app's key is not safe from a future quantum computer. This adds a second, post-quantum key (ML-DSA) next to it.</li>
             <li>After this, every owner action needs both: your wallet app and a passkey on this device.</li>
             <li>You get a 24-word recovery code. If you lose the passkey, the code turns the protection off. Anyone with the code controls this wallet, so keep it offline.</li>
-            <li>Your address, balance, apps and cloud tractor stay the same. The agent keeps working inside its limits.</li>
+            <li>Your address, balance, apps and KaleFail Tractor stay the same. The agent keeps working inside its limits.</li>
           </ul>
           <button className="btn btn-primary btn-block" onClick={() => setStep("passkey")}>
             Continue

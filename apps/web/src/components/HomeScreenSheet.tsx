@@ -61,7 +61,7 @@ export function HomeScreenSheet({ onClose }: { onClose: () => void }) {
       )}
       <p className="note">
         On iPhone, notifications work only in {APP_NAME} on the Home Screen. The agent's key stays on each device, so
-        install your apps there once more. Your balance and the cloud tractor stay the same.
+        install your apps there once more. Your balance and KaleFail Tractor stay the same.
       </p>
       <button className="btn btn-block" onClick={onClose}>
         Done

@@ -34,7 +34,7 @@ export const tractor = new Hono();
 tractor.use("*", async (c, next) => {
   const network = networkOf(c.req.param("network"));
   if (!kaleContracts(network)) return c.json({ error: "KALE Farm is not on this network." }, 404);
-  if (!databaseConfigured() || !tractorConfigured()) return c.json({ error: "The cloud tractor is not set up on this server." }, 503);
+  if (!databaseConfigured() || !tractorConfigured()) return c.json({ error: "KaleFail Tractor is not set up on this server." }, 503);
   await next();
 });
 
@@ -66,7 +66,7 @@ tractor.post("/start", bodyLimit({ maxSize: 2048 }), async (c) => {
   const farmer = await getFarmer(body.account);
   if (!farmer) return c.json({ error: "Enroll first." }, 409);
   const rule = await findTractorRule(tractorChain(network), body.account, kaleContracts(network)!.farm, farmer.publicKey);
-  if (!rule) return c.json({ error: "The wallet has not allowed the cloud tractor yet." }, 409);
+  if (!rule) return c.json({ error: "The wallet has not allowed KaleFail Tractor yet." }, 409);
   await setEnabled(body.account, true, "On. The next run farms.");
   return c.json(status(await getFarmer(body.account)));
 });

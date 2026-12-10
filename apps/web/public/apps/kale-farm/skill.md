@@ -42,7 +42,7 @@ Returns the reward in stroops of KALE (1 KALE = 10000000 stroops).
 The wallet has a `kale_farming` tool for this. Do not plant in a loop yourself.
 
 - `phone`: Autofarm. A round in every block while the app is open on this phone.
-- `cloud`: the cloud tractor. It keeps farming every 15 minutes, even when the phone is locked. The first time, the user approves it once in their wallet. It can only use KALE Farm.
+- `cloud`: KaleFail Tractor. It keeps farming every 15 minutes, even when the phone is locked. The first time, the user approves it once in their wallet. It can only use KALE Farm.
 - `off`: stops both.
 - `status`: what is running and what was harvested.
 

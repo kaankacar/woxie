@@ -38,11 +38,11 @@ Phone wallets connect through WalletConnect. The Reown project id is in `apps/we
 | `pnpm dev` | Runs the web app and the API. |
 | `pnpm test` | Unit tests of the shared core, then the contract tests (`cargo test`). |
 | `pnpm e2e:testnet` | Full flow on testnet through the relayer: create, fund, install, tip, blocked tip, uninstall. |
-| `pnpm kale:mainnet` | One KALE round on mainnet with a new wallet: install, plant, work, harvest. Spends no XLM. `ROUNDS=2` farms two blocks and harvests both with one tractor call. |
+| `pnpm kale:mainnet` | One KALE round on mainnet with a new wallet: install, plant, work, harvest. Spends no XLM. `ROUNDS=2` farms two blocks and harvests both with one KaleFail Tractor call. |
 | `pnpm check:app` | Drives the real app in headless Chrome. Needs `pnpm dev`. |
 | `pnpm check:apps` | Tries every testnet app through the agent in headless Chrome. Needs `pnpm dev`. |
 | `pnpm --filter @agent-wallet/scripts exec tsx kale-app-check.ts` | KALE Farm through the real UI on mainnet: one-tap round, agent round, automatic harvest. Needs `pnpm dev`. |
-| `pnpm check:tractor` | The cloud tractor on mainnet: enroll, owner approval, one run farms, a later run harvests, signed stop. `TRACTOR_URL=https://woxie.vercel.app` drives the real Vercel schedule. |
+| `pnpm check:tractor` | KaleFail Tractor on mainnet: enroll, owner approval, one run farms, a later run harvests, signed stop. `TRACTOR_URL=https://woxie.vercel.app` drives the real Vercel schedule. |
 | `pnpm check:notify` | Notifications in headless Chrome: the agent sets a price alert, the card turns notifications on, a test push, "Check now" fires price, balance and gold alerts, a reminder fires on time, turn off. `APP_URL=https://woxie.vercel.app OWNER=passkey` runs it on the hosted build, where the queue must send the reminder and fire a price alert with no "Check now". |
 | `pnpm check:stake` | KALE staking on mainnet: earn KALE, allow staking, over-limit and transfer refused by the account, a staked round returns the stake. |
 | `pnpm --filter @agent-wallet/scripts exec tsx agent-check.ts` | The agent across every testnet app, in Turkish and English: series, edits, blocks, refusals. Needs `pnpm dev`. |
@@ -100,6 +100,7 @@ Each one is a contract, a `skill.md` under `apps/web/public/apps/`, and an entry
 | App | Network | Contract | What the agent can do |
 |---|---|---|---|
 | KALE Farm | mainnet | `CDL74RF5…AIGWA` (kalepail/KALE-sc) | start a farming round; the wallet does the rest |
+| KaleFail Tractor | mainnet | `CBGSBKYM…KKY3` (ElliotFriend/project-kalefail) | harvests up to 10 closed KALE blocks in one call |
 | Ye Olde Guestbook | testnet | `CDNMYIT7…CBOOK`, the contract of the Stellar docs guestbook tutorial | write and edit messages, read them; free |
 | Savings Jar | testnet | ours | deposit, withdraw, read the balance |
 | Daily Streak | testnet | ours | check in once a day; free |
@@ -125,11 +126,11 @@ A round in Woxie:
 
 The user starts a round with one tap ("Farm a round") or asks the agent ("farm a round of KALE"). Both use the same path.
 
-**Autofarm** (the tractor) farms every block while the app is open: plant, work, harvest, again. It keeps the screen on with the Wake Lock API. Closed blocks are harvested in batches through the KALE tractor contract (`CBGSBKYM…KKY3`, `harvest(farmer, pails)`), one transaction for up to 10 blocks.
+**Autofarm** farms every block while the app is open: plant, work, harvest, again. It keeps the screen on with the Wake Lock API. Closed blocks are harvested in batches through ElliotFriend's KaleFail Tractor contract (`CBGSBKYM…KKY3`, `harvest(farmer, pails)`), one transaction for up to 10 blocks.
 
-**Cloud tractor** keeps farming when the phone is locked or the wallet app is closed. Turning it on adds one rule, approved once by the owner, for a key held by the backend: calls to the KALE farm only, no token rule, 30 days. Keys are stored encrypted in Postgres (Neon, `DATABASE_URL`, `TRACTOR_SECRET`). A Vercel schedule (`kale-tractor`, every 15 minutes, the shortest on the Hobby plan) runs each enabled wallet: harvest closed blocks, then plant, wait for the gap, hash for 10 seconds, and send the work before the block can close. Turning it off is a request signed by a key the account already trusts. The agent switches farming with its `kale_farming` tool (phone, cloud, off, status). Verified on mainnet on 2026-12-03: the production schedule farmed two blocks for a wallet and harvested 0.069 KALE, with no phone involved.
+**KaleFail Tractor** (the switch on the KALE card, named after the contract it harvests with) keeps farming when the phone is locked or the wallet app is closed. Turning it on adds one rule, approved once by the owner, for a key held by the backend: calls to the KALE farm only, no token rule, 30 days. Keys are stored encrypted in Postgres (Neon, `DATABASE_URL`, `TRACTOR_SECRET`). A Vercel schedule (`kale-tractor`, every 15 minutes, the shortest on the Hobby plan) runs each enabled wallet: harvest closed blocks, then plant, wait for the gap, hash for 10 seconds, and send the work before the block can close. Turning it off is a request signed by a key the account already trusts. The agent switches farming with its `kale_farming` tool (phone, cloud, off, status). Verified on mainnet on 2026-12-03: the production schedule farmed two blocks for a wallet and harvested 0.069 KALE, with no phone involved.
 
-**Staking.** The KALE card can allow a stake per round, with a daily limit. That adds one rule on the KALE token with our stake policy (`contracts/stake-policy`): the agent key may burn KALE from the wallet up to the limit per day, and nothing else. A transfer or approval under it is refused (#9404), over the limit too (#9405). Known limit: a policy only sees its own call, so a burn outside a plant also passes within the limit. It destroys KALE but can't move it. Verified on mainnet: a stake of 0.0256 KALE was burned at plant and came back at harvest with a 0.092 KALE reward. The cloud tractor stakes nothing.
+**Staking.** The KALE card can allow a stake per round, with a daily limit. That adds one rule on the KALE token with our stake policy (`contracts/stake-policy`): the agent key may burn KALE from the wallet up to the limit per day, and nothing else. A transfer or approval under it is refused (#9404), over the limit too (#9405). Known limit: a policy only sees its own call, so a burn outside a plant also passes within the limit. It destroys KALE but can't move it. Verified on mainnet: a stake of 0.0256 KALE was burned at plant and came back at harvest with a 0.092 KALE reward. KaleFail Tractor stakes nothing.
 
 Limits of farming on a phone:
 
@@ -169,7 +170,7 @@ Opt-in, in Settings, for wallets owned by a wallet app. Nothing changes until th
 - The account keeps at most 256 bytes of key data, so a signer holds SHA-256 of the 1952-byte public key, and each signature carries the key: `sig_data` = public key || signature (5261 bytes).
 - Turning it on: a passkey (WebAuthn PRF), a 24-word recovery code, then two owner approvals in the wallet app: a `pq-recovery` rule (one ML-DSA signer, from the code), and a second signer on the owner rule (ML-DSA, from the passkey's PRF output, never stored). A rule with no policy needs every signer, so each owner action then needs the wallet app and the passkey.
 - The recovery code alone can turn it off (a lost passkey). Anyone with the code controls the wallet.
-- Not changed: the agent's app keys and the cloud tractor key (the account limits them), the fee payers (they don't hold funds), and the wallet app's own G account.
+- Not changed: the agent's app keys and the KaleFail Tractor key (the account limits them), the fee payers (they don't hold funds), and the wallet app's own G account.
 - Checks: `cargo test` in `contracts/ml-dsa-verifier` (9 tests), `pnpm check:pq` (testnet: Varial alone and a wrong ML-DSA key are refused by the account, both pass, login works, recovery works), `pnpm check:pq-ui` (the browser flow with a virtual PRF passkey). `scripts/deploy-pq.ts` deploys the verifier.
 
 ## Hosting
@@ -189,7 +190,7 @@ Only build output is uploaded. `./scripts/vercel-env.sh` copies the backend sett
 | `contracts/coin-flip`, `lucky-dice` | Old sample apps. The wallet no longer lists or deploys them. |
 | `contracts/tests` | Tests with real signed auth entries. |
 | `packages/core` | Shared client code: auth signing, transaction pipeline, manifests, install plans, KALE reads and the work step. |
-| `apps/api` | Backend: relayer proxy, app registry, agent endpoint, cloud tractor (`src/tractor`). It holds the keys. |
+| `apps/api` | Backend: relayer proxy, app registry, agent endpoint, KaleFail Tractor farming (`src/tractor`). It holds the keys. |
 | `apps/web` | The wallet (React, PWA). `src/apps/kale.ts` runs KALE rounds and Autofarm. |
 | `scripts` | Deploy, end-to-end, and browser checks. |
 | `deployment/` | What each network uses. |

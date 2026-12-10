@@ -461,7 +461,7 @@ async function harvestWithTractor(account: string, indexes: number[]): Promise<{
     const total = rewards.reduce((sum, value) => sum + value, 0n);
     useWallet.getState().log({
       kind: "app",
-      text: `KALE Farm: the tractor harvested ${indexes.length} blocks`,
+      text: `KALE Farm: KaleFail Tractor harvested ${indexes.length} blocks`,
       amount: total.toString(),
       code: "KALE",
       hash,

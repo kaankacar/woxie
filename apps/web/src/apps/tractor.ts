@@ -70,14 +70,14 @@ async function allowed(account: string, publicKey: string): Promise<boolean> {
 export async function turnOnCloud(): Promise<string> {
   const { account } = useWallet.getState();
   if (!account || !KALE_FARM || !dep) throw new Error("KALE Farm is not available here.");
-  useCloud.setState({ busy: "Setting up the cloud tractor…", error: null });
+  useCloud.setState({ busy: "Setting up KaleFail Tractor…", error: null });
   try {
     const { publicKey } = await api<{ publicKey: string }>("/tractor/enroll", {
       method: "POST",
       body: JSON.stringify({ account }),
     });
     if (!(await allowed(account, publicKey))) {
-      useCloud.setState({ busy: "Approve the cloud tractor in your wallet…" });
+      useCloud.setState({ busy: "Approve KaleFail Tractor in your wallet…" });
       const rule: RuleInput = {
         contextType: { kind: "callContract", contract: KALE_FARM },
         // Not an "app:" name, so the app list does not show it as an installed app.
@@ -91,11 +91,11 @@ export async function turnOnCloud(): Promise<string> {
           ? await chain.simulate(account, "add_context_rule", addRuleArgs(rule))
           : await chain.simulate(account, "add_context_rules", addRulesArgs([rule]));
       const { hash: tx } = await ownerSend(sim);
-      useWallet.getState().log({ kind: "installed", text: "Allowed the cloud tractor (KALE Farm only)", hash: tx });
+      useWallet.getState().log({ kind: "installed", text: "Allowed KaleFail Tractor (KALE Farm only)", hash: tx });
     }
     const status = await api<CloudStatus>("/tractor/start", { method: "POST", body: JSON.stringify({ account }) });
     useCloud.setState({ status });
-    return `The cloud tractor is on. It runs ${status.schedule} and farms one block each time, even when the phone is locked.`;
+    return `KaleFail Tractor is on. It runs ${status.schedule} and farms one block each time, even when the phone is locked.`;
   } catch (err) {
     const message = plainError(err);
     useCloud.setState({ error: message });
@@ -109,7 +109,7 @@ export async function turnOnCloud(): Promise<string> {
 export async function turnOffCloud(): Promise<string> {
   const { account } = useWallet.getState();
   if (!account) throw new Error("No wallet.");
-  useCloud.setState({ busy: "Turning the cloud tractor off…", error: null });
+  useCloud.setState({ busy: "Turning KaleFail Tractor off…", error: null });
   try {
     const key = await sessionKey();
     const timestamp = Date.now();
@@ -120,7 +120,7 @@ export async function turnOffCloud(): Promise<string> {
       body: JSON.stringify({ account, key: hex(key.signer.key), timestamp, signature: hex(signature) }),
     });
     useCloud.setState({ status });
-    return "The cloud tractor is off. Its permission stays on the account until it expires or you remove it.";
+    return "KaleFail Tractor is off. Its permission stays on the account until it expires or you remove it.";
   } catch (err) {
     const message = plainError(err);
     useCloud.setState({ error: message });

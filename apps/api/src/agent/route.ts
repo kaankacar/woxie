@@ -82,7 +82,7 @@ const READ: ToolDefinition = {
 const FARMING: ToolDefinition = {
   name: "kale_farming",
   description:
-    "Switches KALE farming. mode 'phone': Autofarm, a round in every block while the app is open on this phone. mode 'cloud': the cloud tractor, which keeps farming every 15 minutes even when the phone is locked (the first time, the user approves it once in their wallet; it can only use KALE Farm). mode 'off': stops both. mode 'status': reports what is running and what was harvested. Use it when the user asks to farm automatically, keep farming, farm while they sleep, stop farming, or how farming is going.",
+    "Switches KALE farming. mode 'phone': Autofarm, a round in every block while the app is open on this phone. mode 'cloud': KaleFail Tractor, which keeps farming every 15 minutes even when the phone is locked (the first time, the user approves it once in their wallet; it can only use KALE Farm). mode 'off': stops both. mode 'status': reports what is running and what was harvested. Use it when the user asks to farm automatically, keep farming, farm while they sleep, stop farming, or how farming is going.",
   parameters: {
     type: "object",
     properties: { mode: { type: "string", enum: ["phone", "cloud", "off", "status"] } },

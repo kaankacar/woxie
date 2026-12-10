@@ -19,8 +19,8 @@ function summary(): string {
     kale.balance !== null ? `The wallet holds ${formatXlm(kale.balance)} KALE.` : "",
     cloud
       ? cloud.enabled
-        ? `The cloud tractor is on: ${cloud.rounds} round(s), ${formatXlm(BigInt(cloud.harvested))} KALE harvested.${cloud.lastNote ? ` Last run: ${cloud.lastNote}` : ""}`
-        : "The cloud tractor is off."
+        ? `KaleFail Tractor is on: ${cloud.rounds} round(s), ${formatXlm(BigInt(cloud.harvested))} KALE harvested.${cloud.lastNote ? ` Last run: ${cloud.lastNote}` : ""}`
+        : "KaleFail Tractor is off."
       : "",
   ];
   return parts.filter(Boolean).join(" ");

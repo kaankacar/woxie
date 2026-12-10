@@ -34,7 +34,7 @@ export function KaleCard({ compact = false }: { compact?: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const busy = roundBusy(round);
 
-  // The cloud tractor runs on the server. Read what it did now and then.
+  // KaleFail Tractor runs on the server. Read what it did now and then.
   useEffect(() => {
     if (compact) return;
     void refreshCloud();
@@ -165,7 +165,7 @@ export function KaleCard({ compact = false }: { compact?: boolean }) {
         <label className="switch-row">
           <span>
             <b>
-              Cloud tractor
+              KaleFail Tractor
               {cloud.enabled ? ` · ${cloud.rounds} ${cloud.rounds === 1 ? "round" : "rounds"} · ${kaleText(BigInt(cloud.harvested))}` : ""}
             </b>
             {cloudBusy ??
@@ -173,7 +173,7 @@ export function KaleCard({ compact = false }: { compact?: boolean }) {
                 ? cloud.lastNote && cloud.lastRun
                   ? `Last run ${timeAgo(Date.parse(cloud.lastRun)) === "now" ? "just now" : `${timeAgo(Date.parse(cloud.lastRun))} ago`}: ${cloud.lastNote}`
                   : `On. It runs ${cloud.schedule}, even when your phone is locked.`
-                : `Keeps farming when your phone is locked. Runs ${cloud.schedule}. You approve it once in your wallet, and it can only use KALE Farm.`)}
+                : `Keeps farming when your phone is locked. Runs ${cloud.schedule}. You approve it once in your wallet, and it can only use KALE Farm. KaleFail Tractor is by ElliotFriend.`)}
           </span>
           <input
             type="checkbox"
@@ -182,7 +182,7 @@ export function KaleCard({ compact = false }: { compact?: boolean }) {
             checked={cloud.enabled}
             disabled={cloudBusy !== null}
             onChange={(event) => void (event.target.checked ? turnOnCloud() : turnOffCloud()).catch(() => undefined)}
-            aria-label="Cloud tractor"
+            aria-label="KaleFail Tractor"
           />
         </label>
       ) : null}

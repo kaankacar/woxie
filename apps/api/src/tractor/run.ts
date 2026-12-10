@@ -224,13 +224,13 @@ export async function farmOnce(farmer: Farmer, endsAt: number): Promise<string> 
   const rule = await findTractorRule(chain, farmer.account, kale.farm, farmer.publicKey);
   if (!rule) {
     await setEnabled(farmer.account, false);
-    return "The cloud tractor's permission is gone or expired. Turn it on again in the app.";
+    return "KaleFail Tractor's permission is gone or expired. Turn it on again in the app.";
   }
   const keypair = Keypair.fromSecret(open(farmer.secretEnc));
   const signer = keypairSigner(keypair, NETWORKS[farmer.network].oz.ed25519Verifier);
   const sign: EntrySigner = async (entry, contexts, expiration) => {
     if (contexts.some((context) => context.contract !== kale.farm)) {
-      throw new ChainError("The cloud tractor signs calls to the KALE farm only.", "authorize");
+      throw new ChainError("KaleFail Tractor signs calls to the KALE farm only.", "authorize");
     }
     return signEntry(entry, {
       ruleIds: contexts.map(() => rule.id),

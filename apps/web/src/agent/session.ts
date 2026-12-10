@@ -174,7 +174,7 @@ export const useSession = create<Session>((set, get) => {
         continue;
       }
 
-      // A farming mode: the wallet switches it (the cloud tractor asks the owner once) and reports back.
+      // A farming mode: the wallet switches it (KaleFail Tractor asks the owner once) and reports back.
       if (farming && isFarmingMode(farming.mode) && actions < MAX_ACTIONS) {
         actions += 1;
         history.push({ role: "assistant", content: reply || `(farming: ${farming.mode})` });
