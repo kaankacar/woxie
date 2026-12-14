@@ -11,8 +11,8 @@ import { readRules } from "@agent-wallet/core";
 const networkOf = (value: string | undefined): NetworkId => (isNetworkId(value) ? value : "testnet");
 const isAccount = (value: unknown): value is string => typeof value === "string" && StrKey.isValidContract(value);
 
-/** How often the schedule runs. Vercel Hobby allows one run every 15 minutes. */
-export const TRACTOR_SCHEDULE = "every 15 minutes";
+/** How often a wallet gets a round. The schedule runs every 15 minutes; see ROUND_GAP_MINUTES in run.ts. */
+export const TRACTOR_SCHEDULE = "about once an hour";
 
 function status(farmer: Farmer | null, recent: Awaited<ReturnType<typeof recentPails>> = []) {
   return {

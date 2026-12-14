@@ -72,6 +72,19 @@ export async function finishRun(account: string, note: string): Promise<void> {
   await sql`UPDATE tractor_farmers SET locked_until = NULL, last_run = now(), last_note = ${note.slice(0, 500)}, updated_at = now() WHERE account = ${account}`;
 }
 
+/** Ends a run that did nothing. The last run and its note stay as they are. */
+export async function release(account: string): Promise<void> {
+  const sql = await db();
+  await sql`UPDATE tractor_farmers SET locked_until = NULL WHERE account = ${account}`;
+}
+
+/** When the tractor last started a round for this wallet. Null before the first one. */
+export async function lastRoundAt(account: string): Promise<Date | null> {
+  const sql = await db();
+  const rows = (await sql`SELECT max(planted_at) AS at FROM tractor_pails WHERE account = ${account}`) as Row[];
+  return rows[0]?.at ? new Date(String(rows[0].at)) : null;
+}
+
 export async function recordPlant(account: string, block: number): Promise<void> {
   const sql = await db();
   await sql`INSERT INTO tractor_pails (account, block) VALUES (${account}, ${block}) ON CONFLICT (account, block) DO NOTHING`;

@@ -8,7 +8,17 @@ The prototype proves one claim: an agent can hold real spending power safely, be
 Live: https://woxie.vercel.app (testnet and mainnet)
 
 The login is the user's own Varial wallet. The app follows the network that wallet is on.
-Not audited: keep amounts small. To run your own copy, see Run it below and `.env.example`.
+Not audited: keep amounts small.
+
+## Build your own
+
+Woxie is a demo of what you can build on top of Varial. The hosted copy runs on Vercel's free plan, so it has that plan's limits: the whole app shares a small CPU budget, and KaleFail Tractor farms about once an hour (see KALE Farm).
+
+If you're a developer, build your own app:
+
+- Fork Woxie and run it on your own hosting, with your own keys and limits (see Run it and `.env.example`). The code is 0BSD.
+- Take only the parts you need. `packages/core` has the auth signing, the install plans and the KALE work step.
+- On Testnet, publish your own contract as a Woxie app with the Publish form: a contract and a `skill.md` (see Apps).
 
 ## Run it
 
@@ -131,7 +141,9 @@ The user starts a round with one tap ("Farm a round") or asks the agent ("farm a
 
 **Autofarm** farms every block while the app is open: plant, work, harvest, again. It keeps the screen on with the Wake Lock API. Closed blocks are harvested in batches through ElliotFriend's KaleFail Tractor contract (`CBGSBKYM…KKY3`, `harvest(farmer, pails)`), one transaction for up to 10 blocks.
 
-**KaleFail Tractor** (the switch on the KALE card, named after the contract it harvests with) keeps farming when the phone is locked or the wallet app is closed. Turning it on adds one rule, approved once by the owner, for a key held by the backend: calls to the KALE farm only, no token rule, 30 days. Keys are stored encrypted in Postgres (Neon, `DATABASE_URL`, `TRACTOR_SECRET`). A Vercel schedule (`kale-tractor`, every 15 minutes, the shortest on the Hobby plan) runs each enabled wallet: harvest closed blocks, then plant, wait for the gap, hash for 10 seconds, and send the work before the block can close. Turning it off is a request signed by a key the account already trusts. The agent switches farming with its `kale_farming` tool (phone, cloud, off, status). Verified on mainnet on 2026-12-03: the production schedule farmed two blocks for a wallet and harvested 0.069 KALE, with no phone involved.
+**KaleFail Tractor** (the switch on the KALE card, named after the contract it harvests with) keeps farming when the phone is locked or the wallet app is closed. Turning it on adds one rule, approved once by the owner, for a key held by the backend: calls to the KALE farm only, no token rule, 30 days. Keys are stored encrypted in Postgres (Neon, `DATABASE_URL`, `TRACTOR_SECRET`). A Vercel schedule (`kale-tractor`, every 15 minutes, the shortest on the Hobby plan) runs each enabled wallet. Each run harvests closed blocks (several in one call through the KaleFail Tractor contract when more than one is due). About once an hour (at most every 50 minutes, `ROUND_GAP_MINUTES`), a run also farms one block: plant, wait for the gap, hash for 2 seconds (`HASH_SECONDS`), and send the work before the block can close. Turning it off is a request signed by a key the account already trusts. On a device whose key the account doesn't trust (the Home Screen app on iPhone), the owner removes the tractor's rule instead. The agent switches farming with its `kale_farming` tool (phone, cloud, off, status). Verified on mainnet on 2026-12-03: the production schedule farmed two blocks for a wallet and harvested 0.069 KALE, with no phone involved.
+
+Why once an hour and 2 seconds: Vercel Hobby gives the whole project 4 hours of Active CPU per rolling 30 days (about 8 minutes a day). Over that, Vercel can pause the project, the app included. Hashing is most of the CPU. Until 2026-12-14 the tractor hashed for 10 seconds every 15 minutes, about 14 minutes of CPU a day for one wallet. Measured on 2026-12-14 on a laptop: a round takes 2.5 s of CPU and a harvest 0.2 s, so one wallet now uses about a minute a day. Nothing caps how many wallets turn it on, so the hosted copy has room for a few. On a paid plan or your own server, raise `HASH_SECONDS`, lower `ROUND_GAP_MINUTES` and run the schedule more often.
 
 **Staking.** The KALE card can allow a stake per round, with a daily limit. That adds one rule on the KALE token with our stake policy (`contracts/stake-policy`): the agent key may burn KALE from the wallet up to the limit per day, and nothing else. A transfer or approval under it is refused (#9404), over the limit too (#9405). Known limit: a policy only sees its own call, so a burn outside a plant also passes within the limit. It destroys KALE but can't move it. Verified on mainnet: a stake of 0.0256 KALE was burned at plant and came back at harvest with a 0.092 KALE reward. KaleFail Tractor stakes nothing.
 
@@ -242,6 +254,7 @@ The owner sits behind one interface (`OwnerSigner` in `packages/core/src/owner.t
 - The public link has no login. Its relayer and agent endpoints only have a small per-address request limit, so anyone with the link can use the sponsored fees and the model key.
 - Recent activity is kept on the device. It is not read from the chain.
 - An app rule lets the agent call every function of that contract. The wallet refuses to install a contract that looks like a token.
+- KaleFail Tractor shares the Hobby plan's CPU budget with the rest of the app, and nothing caps how many wallets turn it on. Many wallets can use the budget up, and then Vercel pauses the whole project (see KALE Farm).
 - Hosted Channels has a fee budget per key. On testnet the backend falls back to Friendbot-funded accounts; on mainnet the deployer account is the backup fee payer (it does not pay for wallet creation).
 - The skill.md fetcher blocks private hosts by name. It does not defend against DNS rebinding.
 

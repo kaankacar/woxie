@@ -41,17 +41,27 @@ import { open } from "./secret.js";
 import {
   type Farmer,
   finishRun,
+  lastRoundAt,
   listEnabled,
   lock,
   recordHarvest,
   recordPlant,
   recordWork,
+  release,
   setEnabled,
   unharvested,
 } from "./store.js";
 
-/** Seconds of hashing per round. The hosting plan has a small CPU allowance. */
-const HASH_SECONDS = 10;
+/**
+ * Seconds of hashing per round. Vercel Hobby gives the whole project 4 hours of CPU per 30 days,
+ * and hashing uses most of it. More seconds find more zeros, so a bigger share of the block.
+ */
+const HASH_SECONDS = 2;
+/**
+ * Minutes between two rounds of one wallet. The schedule runs every 15 minutes, at a random time
+ * in each window, so this gives about one round an hour. The runs between rounds only harvest.
+ */
+const ROUND_GAP_MINUTES = 50;
 /** The work goes out this long before the run must end. */
 const SEND_MARGIN_SECONDS = 20;
 const TRACTOR_BATCH = 10;
@@ -216,11 +226,17 @@ async function round(job: Job): Promise<string> {
   }
 }
 
-/** One wallet's share of a run. Returns a note for the app. */
-export async function farmOnce(farmer: Farmer, endsAt: number): Promise<string> {
+/** One wallet's share of a run. Returns a note for the app, or null when there was nothing to do. */
+export async function farmOnce(farmer: Farmer, endsAt: number): Promise<string | null> {
   const kale = kaleContracts(farmer.network);
   if (!kale) return "KALE Farm is not on this network.";
   const chain = tractorChain(farmer.network);
+  const lastRound = await lastRoundAt(farmer.account);
+  if (lastRound && Date.now() - lastRound.getTime() < ROUND_GAP_MINUTES * 60_000) {
+    // Not time for a round yet. Harvest needs no signature, so this needs no key and no rule.
+    const job: Job = { chain, farmer, farm: kale.farm, tractor: kale.tractor, sign: noSignature, endsAt };
+    return harvestClosed(job).catch((err) => `The harvest failed: ${String(err).slice(0, 160)}`);
+  }
   const rule = await findTractorRule(chain, farmer.account, kale.farm, farmer.publicKey);
   if (!rule) {
     await setEnabled(farmer.account, false);
@@ -254,14 +270,16 @@ export async function runTractor(network: NetworkId, budgetSeconds: number): Pro
   const results = await Promise.allSettled(
     farmers.map(async (farmer) => {
       if (!(await lock(farmer.account, budgetSeconds + 30))) return { account: farmer.account, note: "Another run has this wallet." };
-      let note: string;
+      let note: string | null;
       try {
         note = await farmOnce(farmer, endsAt);
       } catch (err) {
         note = `The run failed: ${err instanceof Error ? err.message : String(err)}`.slice(0, 300);
       }
-      await finishRun(farmer.account, note);
-      return { account: farmer.account, note };
+      // A run that did nothing keeps the last run and its note, so the app shows the last real work.
+      if (note === null) await release(farmer.account);
+      else await finishRun(farmer.account, note);
+      return { account: farmer.account, note: note ?? "Nothing to do until the next round." };
     }),
   );
   return results.map((result, i) =>
