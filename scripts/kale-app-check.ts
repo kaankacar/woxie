@@ -135,7 +135,7 @@ try {
   await page.waitForFunction(() => !document.querySelector(".thinking"), undefined, { timeout: LONG });
   ok(`agent: ${(await page.locator(".turn-agent").last().innerText()).replace(/\s+/g, " ").slice(0, 200)}`);
   await tab("Home").click();
-  const cloudSwitch = page.locator(".kale").first().getByRole("switch", { name: "Cloud tractor" });
+  const cloudSwitch = page.locator(".kale").first().getByRole("switch", { name: "KaleFail Tractor" });
   await cloudSwitch.waitFor({ timeout: 30_000 });
   if (await cloudSwitch.isChecked()) ok("the cloud tractor switch is on");
   else bad("the cloud tractor switch is off");
@@ -161,7 +161,7 @@ try {
     await page.locator(".kale").first().waitFor({ timeout: 60_000 });
   }
   await lastRun.waitFor({ timeout: 30_000 });
-  ok((await page.locator(".kale").first().locator(".switch-row", { hasText: "Cloud tractor" }).innerText()).replace(/\s+/g, " "));
+  ok((await page.locator(".kale").first().locator(".switch-row", { hasText: "KaleFail Tractor" }).innerText()).replace(/\s+/g, " "));
   await shot("kale-cloud");
 
   step("The agent reports how farming goes");
@@ -183,7 +183,7 @@ try {
   await page.waitForFunction(() => !document.querySelector(".thinking"), undefined, { timeout: LONG });
   ok(`agent: ${(await page.locator(".turn-agent").last().innerText()).replace(/\s+/g, " ").slice(0, 200)}`);
   await tab("Home").click();
-  const offSwitch = page.locator(".kale").first().getByRole("switch", { name: "Cloud tractor" });
+  const offSwitch = page.locator(".kale").first().getByRole("switch", { name: "KaleFail Tractor" });
   await offSwitch.waitFor({ timeout: 30_000 });
   if (!(await offSwitch.isChecked())) ok("the cloud tractor is off");
   else bad("the cloud tractor is still on");

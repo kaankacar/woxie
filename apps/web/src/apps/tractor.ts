@@ -3,7 +3,16 @@
  * It uses its own key. The owner allows that key once, with one rule: calls to the KALE farm only.
  * The account enforces it, so the backend can't move any XLM or KALE.
  */
-import { APP_RULE_DAYS, LEDGERS_PER_DAY, type RuleInput, addRuleArgs, addRulesArgs, readRules } from "@agent-wallet/core";
+import {
+  APP_RULE_DAYS,
+  LEDGERS_PER_DAY,
+  type RuleInput,
+  addRuleArgs,
+  addRulesArgs,
+  readRules,
+  removeRuleArgs,
+  removeRulesArgs,
+} from "@agent-wallet/core";
 import { Keypair, hash } from "@stellar/stellar-sdk";
 import { create } from "zustand";
 import { OZ } from "../config";
@@ -105,13 +114,37 @@ export async function turnOnCloud(): Promise<string> {
   }
 }
 
-/** Turns the cloud tractor off. The request is signed by this device's agent key, which the account trusts. */
+/**
+ * Turns the cloud tractor off. The request is signed by this device's agent key, which the account trusts.
+ * A device whose key the account doesn't trust (on iPhone, the Home Screen app has its own storage and key)
+ * can't sign it. There the owner removes the tractor's rule instead, and the server sees it is gone.
+ */
 export async function turnOffCloud(): Promise<string> {
   const { account } = useWallet.getState();
   if (!account) throw new Error("No wallet.");
   useCloud.setState({ busy: "Turning KaleFail Tractor off…", error: null });
   try {
-    const key = await sessionKey();
+    const [key, rules] = await Promise.all([sessionKey(), readRules(chain, account)]);
+    if (!rules.some((rule) => rule.signers.some((signer) => sameKey(signer.key, key.signer.key)))) {
+      const publicKey = useCloud.getState().status?.publicKey;
+      const tractorKey = publicKey ? Keypair.fromPublicKey(publicKey).rawPublicKey() : null;
+      const ids = rules
+        .filter((rule) => tractorKey && rule.signers.some((signer) => sameKey(signer.key, tractorKey)))
+        .map((rule) => rule.id);
+      if (ids.length > 0) {
+        useCloud.setState({ busy: "Approve it in your wallet to turn KaleFail Tractor off…" });
+        let tx = "";
+        if (dep?.account === "stock") {
+          for (const id of ids) tx = (await ownerSend(await chain.simulate(account, "remove_context_rule", removeRuleArgs(id)))).hash;
+        } else {
+          tx = (await ownerSend(await chain.simulate(account, "remove_context_rules", removeRulesArgs(ids)))).hash;
+        }
+        useWallet.getState().log({ kind: "removed", text: "Removed KaleFail Tractor's permission", hash: tx });
+      }
+      const status = await api<CloudStatus>("/tractor/stop", { method: "POST", body: JSON.stringify({ account, revoked: true }) });
+      useCloud.setState({ status });
+      return "KaleFail Tractor is off, and its permission is removed from your wallet. To turn it on again, you approve it once more.";
+    }
     const timestamp = Date.now();
     const digest = hash(new TextEncoder().encode(`woxie:tractor:stop:${account}:${timestamp}`));
     const signature = await key.sign(Uint8Array.from(digest));

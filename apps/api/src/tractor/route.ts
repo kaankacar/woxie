@@ -74,6 +74,8 @@ tractor.post("/start", bodyLimit({ maxSize: 2048 }), async (c) => {
 /**
  * Turns the tractor off. The request is signed by a key the account already trusts (the app's
  * agent key on this device), so nobody else can stop a wallet's farming.
+ * Or, with `revoked`, the owner removed the tractor's rule. That needs no signature: the server
+ * checks the chain, and the tractor can't farm without the rule.
  */
 tractor.post("/stop", bodyLimit({ maxSize: 2048 }), async (c) => {
   const network = networkOf(c.req.param("network"));
@@ -82,7 +84,17 @@ tractor.post("/stop", bodyLimit({ maxSize: 2048 }), async (c) => {
     key?: unknown;
     timestamp?: unknown;
     signature?: unknown;
+    revoked?: unknown;
   } | null;
+  if (body?.revoked === true && isAccount(body.account)) {
+    const farmer = await getFarmer(body.account);
+    if (!farmer) return c.json(status(null));
+    if (await findTractorRule(tractorChain(network), body.account, kaleContracts(network)!.farm, farmer.publicKey)) {
+      return c.json({ error: "The wallet still allows KaleFail Tractor." }, 409);
+    }
+    await setEnabled(body.account, false, "Off. The wallet removed its permission.");
+    return c.json(status(await getFarmer(body.account)));
+  }
   if (!isAccount(body?.account) || typeof body.key !== "string" || typeof body.signature !== "string" || typeof body.timestamp !== "number") {
     return c.json({ error: "Bad request." }, 400);
   }

@@ -20,6 +20,7 @@
     "check:apps": "pnpm --filter @agent-wallet/scripts check:apps",
     "kale:mainnet": "pnpm --filter @agent-wallet/scripts kale:mainnet",
     "check:tractor": "pnpm --filter @agent-wallet/scripts check:tractor",
+    "check:tractor-ui": "pnpm --filter @agent-wallet/scripts check:tractor-ui",
     "check:stake": "pnpm --filter @agent-wallet/scripts check:stake",
     "check:notify": "pnpm --filter @agent-wallet/scripts check:notify",
     "check:report": "pnpm --filter @agent-wallet/scripts check:report",

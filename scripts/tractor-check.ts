@@ -1,6 +1,7 @@
 // The cloud tractor on mainnet, end to end, with a new wallet and the real backend routes (in process):
 // enroll, the owner allows the cloud key (one rule), start, one run farms a block, a later run harvests it,
-// and a stop request signed by a key the wallet trusts turns it off.
+// and a stop request signed by a key the wallet trusts turns it off. A device the wallet doesn't trust
+// turns it off by removing the tractor's rule (STOP_ONLY=1 runs only this, with no farming).
 // It also proves the shape of that rule: a KALE transfer and a staked plant are refused by the account.
 // Spends no XLM. Needs DATABASE_URL and TRACTOR_SECRET (.env.local and .env).
 import { app as api } from "@agent-wallet/api";
@@ -21,6 +22,7 @@ import {
   plantArgs,
   readFarm,
   readRules,
+  removeRuleArgs,
   signEntry,
 } from "@agent-wallet/core";
 import { Keypair, hash } from "@stellar/stellar-sdk";
@@ -72,6 +74,23 @@ async function addFarmRule(owner: Ed25519Owner, wallet: string, key: Keypair, na
   return rules.find((candidate) => candidate.name === name)!.id;
 }
 
+/** Turns the tractor on again, then off the way an untrusted device does it: the owner removes its rule. */
+async function stopByRevoking(owner: Ed25519Owner, wallet: string): Promise<void> {
+  const restarted = await call<{ enabled: boolean }>("POST", "/start", { account: wallet });
+  if (restarted.status === 200 && restarted.body.enabled) ok("the cloud tractor is on again");
+  else bad(`start again answered ${restarted.status}`);
+  const kept = await call<{ error?: string }>("POST", "/stop", { account: wallet, revoked: true });
+  if (kept.status === 409) ok(`a stop while the rule is still there is refused: ${kept.body.error}`);
+  else bad(`a stop while the rule is still there answered ${kept.status}`);
+  const rule = (await readRules(chain, wallet)).find((candidate) => candidate.name === "trc:cloud");
+  if (!rule) throw new Error("the tractor rule is missing");
+  const removed = await owner.send(await chain.simulate(wallet, "remove_context_rule", removeRuleArgs(rule.id)));
+  ok(`owner removed the tractor rule · ${NET.explorerTx(removed.hash)}`);
+  const revoked = await call<{ enabled: boolean; lastNote: string | null }>("POST", "/stop", { account: wallet, revoked: true });
+  if (revoked.status === 200 && !revoked.body.enabled) ok(`off: ${revoked.body.lastNote}`);
+  else bad(`stop after the removal answered ${revoked.status}`);
+}
+
 try {
   step("A new mainnet wallet");
   const ownerKey = Keypair.random();
@@ -90,6 +109,13 @@ try {
   const started = await call<{ enabled: boolean }>("POST", "/start", { account: wallet });
   if (started.status === 200 && started.body.enabled) ok("the cloud tractor is on");
   else throw new Error(`start answered ${started.status}`);
+
+  if (process.env.STOP_ONLY) {
+    step("Stop from a device the wallet doesn't trust: the owner removes the rule");
+    await stopByRevoking(owner, wallet);
+    console.log(failures === 0 ? "\nTRACTOR CHECK PASSED" : `\nTRACTOR CHECK FAILED (${failures})`);
+    process.exit(failures === 0 ? 0 : 1);
+  }
 
   const farm = await readFarm(chain, FARM);
 
@@ -180,6 +206,9 @@ try {
   });
   if (stopped.status === 200 && !stopped.body.enabled) ok("the owner's signed stop turned it off");
   else bad(`stop answered ${stopped.status}`);
+
+  step("Stop from a device the wallet doesn't trust (the Home Screen app on iPhone): the owner removes the rule");
+  await stopByRevoking(owner, wallet);
 } catch (err) {
   bad(`stopped: ${err instanceof Error ? err.message : String(err)}`);
 }

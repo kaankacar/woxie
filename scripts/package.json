@@ -15,6 +15,7 @@
     "check:apps": "tsx apps-check.ts",
     "kale:mainnet": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local kale-mainnet.ts",
     "check:tractor": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local tractor-check.ts",
+    "check:tractor-ui": "tsx tractor-ui-check.ts",
     "check:stake": "tsx --env-file-if-exists=../.env --env-file-if-exists=../.env.local stake-check.ts",
     "check:notify": "tsx notify-check.ts",
     "check:report": "tsx report-check.ts",
